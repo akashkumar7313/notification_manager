@@ -1,0 +1,21 @@
+{
+  "name": "invalid_embedded",
+  "description": "data.notification_manager_payload is present but not valid JSON.",
+  "remote": {
+    "messageId": "0:1700000000000000%ghi",
+    "data": {
+      "notification_manager_payload": "{not json"
+    },
+    "notification": {
+      "title": "Hello",
+      "body": "World"
+    }
+  },
+  "expect": {
+    "valid": false,
+    "errors": [
+      "invalid_json@$"
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "minimal_promo_recoverable",
+  "description": "Recoverable defects: defaulted schema_version, insecure image dropped, disallowed deep link dropped, scalar coercion, duplicate/extra actions, invalid enum fields dropped, unknown fields ignored.",
+  "input": {
+    "id": "promo_001",
+    "type": "promo",
+    "title": "Weekend Sale",
+    "body": "Up to 40% off",
+    "image": "http://insecure.example.com/banner.jpg",
+    "navigation": {
+      "deep_link": "javascript:alert(1)",
+      "params": {
+        "discount": 40,
+        "vip": true
+      }
+    },
+    "data": {
+      "percent": 40,
+      "vip": true,
+      "nested": {
+        "a": 1
+      }
+    },
+    "actions": [
+      {
+        "id": "shop",
+        "title": "Shop Now"
+      },
+      {
+        "id": "shop",
+        "title": "Duplicate"
+      },
+      {
+        "id": "later",
+        "title": "Remind Me Later"
+      },
+      {
+        "id": "extra",
+        "title": "Fourth Action"
+      },
+      {
+        "bad": true
+      }
+    ],
+    "priority": "urgent",
+    "sound": "default",
+    "style": "glitter",
+    "in_app": {
+      "duration_ms": -5,
+      "position": "middle",
+      "color": "red"
+    },
+    "badge": -1,
+    "created_at": "yesterday",
+    "extra_field": "ignored"
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "schema_version_defaulted@schema_version",
+      "dropped_invalid_field@image",
+      "coerced_to_string@navigation.params.discount",
+      "coerced_to_string@navigation.params.vip",
+      "dropped_invalid_field@navigation.deep_link",
+      "coerced_to_string@data.percent",
+      "coerced_to_string@data.vip",
+      "dropped_invalid_field@data.nested",
+      "dropped_duplicate_action@actions[1].id",
+      "actions_truncated@actions",
+      "dropped_invalid_field@priority",
+      "dropped_invalid_field@badge",
+      "dropped_invalid_field@style",
+      "dropped_invalid_field@in_app.position",
+      "dropped_invalid_field@in_app.duration_ms",
+      "unknown_field@in_app.color",
+      "dropped_invalid_field@created_at",
+      "unknown_field@extra_field"
+    ],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "promo_001",
+      "type": "promo",
+      "title": "Weekend Sale",
+      "body": "Up to 40% off",
+      "data": {
+        "percent": "40",
+        "vip": "true"
+      },
+      "actions": [
+        {
+          "id": "shop",
+          "title": "Shop Now",
+          "destructive": false
+        },
+        {
+          "id": "later",
+          "title": "Remind Me Later",
+          "destructive": false
+        },
+        {
+          "id": "extra",
+          "title": "Fourth Action",
+          "destructive": false
+        }
+      ],
+      "category": "promo",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

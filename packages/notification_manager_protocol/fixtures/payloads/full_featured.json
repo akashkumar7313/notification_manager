@@ -1,0 +1,126 @@
+{
+  "name": "full_featured",
+  "description": "Every supported field, custom link scheme, timezone-normalised created_at, expiry not yet reached.",
+  "options": {
+    "allowInsecureUrls": false,
+    "allowedLinkSchemes": ["myapp"]
+  },
+  "now": "2026-12-28T05:00:00Z",
+  "checkExpiry": true,
+  "input": {
+    "schema_version": "1.0",
+    "id": "order_12345:paid",
+    "type": "order",
+    "title": "Order Paid",
+    "body": "Payment received for order 12345.",
+    "image": "https://cdn.example.com/orders/12345.jpg",
+    "icon": "order",
+    "navigation": {
+      "route": "/orders/12345",
+      "params": {
+        "order_id": "12345",
+        "tab": "timeline"
+      },
+      "deep_link": "myapp://orders/12345?tab=timeline"
+    },
+    "data": {
+      "order_id": "12345",
+      "status": "paid"
+    },
+    "actions": [
+      {
+        "id": "view_order",
+        "title": "View Order"
+      },
+      {
+        "id": "track_order",
+        "title": "Track",
+        "destructive": false,
+        "navigation": {
+          "route": "order_tracking",
+          "params": {
+            "order_id": "12345"
+          }
+        }
+      }
+    ],
+    "category": "orders",
+    "channel": "orders_high",
+    "priority": "high",
+    "sound": "order_chime",
+    "vibration": true,
+    "group": "orders",
+    "tag": "order_12345",
+    "badge": 3,
+    "style": "order",
+    "in_app": {
+      "enabled": true,
+      "position": "top",
+      "duration_ms": 6000,
+      "dismissible": true
+    },
+    "created_at": "2026-12-28T10:00:00+05:30",
+    "ttl_seconds": 3600
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "order_12345:paid",
+      "type": "order",
+      "title": "Order Paid",
+      "body": "Payment received for order 12345.",
+      "image": "https://cdn.example.com/orders/12345.jpg",
+      "icon": "order",
+      "navigation": {
+        "route": "/orders/12345",
+        "params": {
+          "order_id": "12345",
+          "tab": "timeline"
+        },
+        "deep_link": "myapp://orders/12345?tab=timeline"
+      },
+      "data": {
+        "order_id": "12345",
+        "status": "paid"
+      },
+      "actions": [
+        {
+          "id": "view_order",
+          "title": "View Order",
+          "destructive": false
+        },
+        {
+          "id": "track_order",
+          "title": "Track",
+          "destructive": false,
+          "navigation": {
+            "route": "order_tracking",
+            "params": {
+              "order_id": "12345"
+            }
+          }
+        }
+      ],
+      "category": "orders",
+      "channel": "orders_high",
+      "priority": "high",
+      "sound": "order_chime",
+      "vibration": true,
+      "group": "orders",
+      "tag": "order_12345",
+      "badge": 3,
+      "style": "order",
+      "in_app": {
+        "enabled": true,
+        "position": "top",
+        "duration_ms": 6000,
+        "dismissible": true
+      },
+      "created_at": "2026-12-28T04:30:00.000Z",
+      "ttl_seconds": 3600
+    }
+  }
+}

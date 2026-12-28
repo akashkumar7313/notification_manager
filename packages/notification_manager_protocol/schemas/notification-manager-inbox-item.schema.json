@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notificationmanager.dev/schemas/notification-manager-inbox-item-1.0.json",
+  "title": "Notification Manager Inbox Item v1.0",
+  "description": "A notification persisted in the local Notification Manager inbox.",
+  "type": "object",
+  "required": ["id", "payload", "received_at", "read", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "maxLength": 128, "description": "Equals payload.id." },
+    "payload": { "$ref": "https://notificationmanager.dev/schemas/notification-manager-payload-1.0.json" },
+    "received_at": { "type": "string", "format": "date-time" },
+    "read": { "type": "boolean" },
+    "source": { "enum": ["fcm", "background", "local", "manual", "sync"] }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "unsupported_version",
+  "description": "A future schema major version is rejected rather than guessed at.",
+  "input": {
+    "schema_version": "2.0",
+    "id": "a1",
+    "type": "system",
+    "title": "Hi",
+    "body": "There"
+  },
+  "expect": {
+    "valid": false,
+    "errors": ["unsupported_schema_version@schema_version"],
+    "warnings": []
+  }
+}

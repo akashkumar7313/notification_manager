@@ -1,0 +1,47 @@
+{
+  "name": "relaxed_options",
+  "description": "HTTP image and custom deep-link scheme are accepted when the developer opts in.",
+  "options": {
+    "allowInsecureUrls": true,
+    "allowedLinkSchemes": ["myapp"]
+  },
+  "input": {
+    "schema_version": "1.0",
+    "id": "links_2",
+    "type": "system",
+    "title": "Links",
+    "body": "Allowed by options",
+    "image": "http://cdn.example.com/x.png",
+    "navigation": {
+      "deep_link": "myapp://orders/1",
+      "params": {
+        "id": 7
+      }
+    }
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": ["coerced_to_string@navigation.params.id"],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "links_2",
+      "type": "system",
+      "title": "Links",
+      "body": "Allowed by options",
+      "image": "http://cdn.example.com/x.png",
+      "navigation": {
+        "params": {
+          "id": "7"
+        },
+        "deep_link": "myapp://orders/1"
+      },
+      "data": {},
+      "actions": [],
+      "category": "system",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

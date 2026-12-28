@@ -1,0 +1,15 @@
+analyzer:
+  exclude:
+    - build/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Be explicit about the public API surface.
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    avoid_print: false
+    avoid_catches_without_on_clauses: false
+    avoid_positional_boolean_parameters: false
+    avoid_redundant_argument_values: false

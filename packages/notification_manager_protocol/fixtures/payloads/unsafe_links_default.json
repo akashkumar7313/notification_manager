@@ -1,0 +1,39 @@
+{
+  "name": "unsafe_links_default",
+  "description": "Image URL with credentials, traversal route and unregistered deep-link scheme are all dropped under default policy.",
+  "input": {
+    "schema_version": "1.0",
+    "id": "links_1",
+    "type": "system",
+    "title": "Links",
+    "body": "Testing link safety",
+    "image": "https://user:pass@example.com/x.png",
+    "navigation": {
+      "route": "../admin",
+      "deep_link": "myapp://orders/1"
+    },
+    "data": {}
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "dropped_invalid_field@image",
+      "dropped_invalid_field@navigation.route",
+      "dropped_invalid_field@navigation.deep_link"
+    ],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "links_1",
+      "type": "system",
+      "title": "Links",
+      "body": "Testing link safety",
+      "data": {},
+      "actions": [],
+      "category": "system",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

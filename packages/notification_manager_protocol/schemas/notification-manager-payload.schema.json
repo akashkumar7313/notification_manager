@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notificationmanager.dev/schemas/notification-manager-payload-1.0.json",
+  "title": "Notification Manager Notification Payload v1.0",
+  "description": "Transport-neutral notification payload. Sent inside data.notification_manager_payload of an FCM message or passed to NotificationManager.showLocalNotification. Unknown fields are ignored (forward compatibility). Optional fields that fail validation are dropped with a warning by the Notification Manager parser instead of rejecting the whole notification.",
+  "type": "object",
+  "required": ["id", "type", "title", "body"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "description": "Payload schema version. Missing is treated as \"1.0\" with a warning; any other value is rejected."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:%-]+$",
+      "description": "Unique notification id. Used for deduplication, inbox key and click dedup."
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "description": "Notification type. Built-ins: order, chat, promo, system, custom. Custom types are allowed and use the generic card style."
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "image": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^https://",
+      "description": "HTTPS image URL without embedded credentials. http:// is only accepted when the SDK is configured with allowInsecureUrls."
+    },
+    "icon": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "description": "Icon key. Built-ins: order, chat, promo, system, info, warning, success, error, bell. Unknown keys fall back to the default icon."
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "route": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^/?[A-Za-z0-9_][A-Za-z0-9_./:-]*$",
+          "description": "In-app route handed to the configured navigation adapter. Must not contain \"//\" or \"..\"."
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 30,
+          "propertyNames": { "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+          "additionalProperties": { "type": "string", "maxLength": 512 },
+          "description": "Route arguments. Scalar numbers/booleans are coerced to strings; nested objects are dropped."
+        },
+        "deep_link": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "URI opened through the deep-link handler. https is always allowed; custom schemes must be listed in allowedLinkSchemes; javascript/data/file/vbscript/blob/about are always rejected."
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "maxProperties": 50,
+      "propertyNames": { "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+      "additionalProperties": { "type": "string", "maxLength": 1024 },
+      "description": "Custom key/value data. Scalars are coerced to strings; nested objects are dropped."
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_.:%-]+$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "destructive": { "type": "boolean", "default": false },
+          "navigation": { "$ref": "#/properties/navigation" }
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "default": "<type>",
+      "description": "Inbox category used for filtering."
+    },
+    "channel": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "description": "Android notification channel id. Created automatically by Notification Manager if it does not exist."
+    },
+    "priority": { "enum": ["high", "normal", "low"], "default": "normal" },
+    "sound": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "default": "default",
+      "description": "\"default\", \"none\" or a custom sound name (Android res/raw/<name>, iOS bundled sound file)."
+    },
+    "vibration": { "type": "boolean", "default": true },
+    "group": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "description": "Notification group: Android group key and iOS thread identifier."
+    },
+    "tag": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "description": "Android notification tag; notifications with the same tag replace each other."
+    },
+    "badge": { "type": "integer", "minimum": 0, "maximum": 999999 },
+    "style": {
+      "enum": ["minimal", "material", "card", "promo", "image", "fullscreen", "chat", "order", "none"],
+      "description": "Requested custom in-app presentation. Derived from type when absent."
+    },
+    "in_app": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "position": { "enum": ["top", "bottom"] },
+        "duration_ms": { "type": "integer", "minimum": 0, "maximum": 120000, "description": "0 keeps the message until dismissed." },
+        "dismissible": { "type": "boolean" }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp with timezone. Normalised to UTC with millisecond precision."
+    },
+    "ttl_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800,
+      "description": "Validity window starting at created_at. Expired payloads are rejected when expiry checking is enabled."
+    }
+  }
+}

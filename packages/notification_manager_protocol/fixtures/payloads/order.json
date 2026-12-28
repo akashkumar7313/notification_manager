@@ -1,0 +1,60 @@
+{
+  "name": "order",
+  "description": "Baseline order notification using the example payload from the specification.",
+  "input": {
+    "schema_version": "1.0",
+    "id": "notification_001",
+    "type": "order",
+    "title": "Order Confirmed",
+    "body": "Your order has been confirmed",
+    "image": "https://example.com/image.jpg",
+    "navigation": {
+      "route": "order_details",
+      "params": {
+        "order_id": "12345"
+      }
+    },
+    "data": {
+      "order_id": "12345"
+    },
+    "actions": [
+      {
+        "id": "view_order",
+        "title": "View Order"
+      }
+    ]
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "notification_001",
+      "type": "order",
+      "title": "Order Confirmed",
+      "body": "Your order has been confirmed",
+      "image": "https://example.com/image.jpg",
+      "navigation": {
+        "route": "order_details",
+        "params": {
+          "order_id": "12345"
+        }
+      },
+      "data": {
+        "order_id": "12345"
+      },
+      "actions": [
+        {
+          "id": "view_order",
+          "title": "View Order",
+          "destructive": false
+        }
+      ],
+      "category": "order",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

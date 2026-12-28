@@ -1,0 +1,22 @@
+{
+  "name": "missing_id",
+  "description": "No notification_manager_payload, no messageId and no id data key: derived payload cannot be identified.",
+  "remote": {
+    "data": {
+      "type": "system"
+    },
+    "notification": {
+      "title": "Hello",
+      "body": "World"
+    }
+  },
+  "expect": {
+    "valid": false,
+    "errors": [
+      "missing_required@id"
+    ],
+    "warnings": [
+      "payload_derived_from_fcm@$"
+    ]
+  }
+}

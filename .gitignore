@@ -1,0 +1,74 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/.build/
+**/.dart_tool/
+coverage/
+
+# React Native / Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+**/node_modules/
+**/dist/
+**/.tsbuildinfo
+**/.metro-health-check*
+
+# iOS / CocoaPods / Xcode
+**/Pods/
+**/.symlinks/
+**/DerivedData/
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+*.mobileprovision
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Android / Gradle
+.gradle/
+**/.gradle/
+**/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/.cxx/
+*.keystore
+*.jks
+
+# Secrets and external configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/service-account*.json
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+
+# Test / tooling output
+**/.lint/
+**/.eslintcache
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png

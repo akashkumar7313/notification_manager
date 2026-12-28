@@ -1,0 +1,83 @@
+{
+  "name": "chat_actions",
+  "description": "Chat notification with https deep link, grouped thread, action-level navigation, destructive action and an unknown action field.",
+  "input": {
+    "schema_version": "1.0",
+    "id": "chat_1",
+    "type": "chat",
+    "title": "New message",
+    "body": "Hi! Are we still on for lunch?",
+    "group": "chat_42",
+    "channel": "chat_messages",
+    "navigation": {
+      "deep_link": "https://example.com/chat/42"
+    },
+    "actions": [
+      {
+        "id": "reply",
+        "title": "Reply",
+        "destructive": false,
+        "navigation": {
+          "route": "chat_reply",
+          "params": {
+            "chat_id": "42"
+          }
+        }
+      },
+      {
+        "id": "mute",
+        "title": "Mute",
+        "destructive": true,
+        "icon": "bell-off"
+      }
+    ],
+    "data": {
+      "chat_id": "42",
+      "sender": "Aarav"
+    }
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": ["unknown_field@actions[1].icon"],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "chat_1",
+      "type": "chat",
+      "title": "New message",
+      "body": "Hi! Are we still on for lunch?",
+      "navigation": {
+        "params": {},
+        "deep_link": "https://example.com/chat/42"
+      },
+      "data": {
+        "chat_id": "42",
+        "sender": "Aarav"
+      },
+      "actions": [
+        {
+          "id": "reply",
+          "title": "Reply",
+          "destructive": false,
+          "navigation": {
+            "route": "chat_reply",
+            "params": {
+              "chat_id": "42"
+            }
+          }
+        },
+        {
+          "id": "mute",
+          "title": "Mute",
+          "destructive": true
+        }
+      ],
+      "category": "chat",
+      "channel": "chat_messages",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true,
+      "group": "chat_42"
+    }
+  }
+}

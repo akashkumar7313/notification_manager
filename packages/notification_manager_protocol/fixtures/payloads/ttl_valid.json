@@ -1,0 +1,35 @@
+{
+  "name": "ttl_valid",
+  "description": "Payload with created_at + ttl_seconds parsed before the expiry instant.",
+  "now": "2026-01-01T00:00:30Z",
+  "checkExpiry": true,
+  "input": {
+    "schema_version": "1.0",
+    "id": "ttl_1",
+    "type": "system",
+    "title": "Expiring soon",
+    "body": "This offer ends in a minute",
+    "created_at": "2026-01-01T00:00:00Z",
+    "ttl_seconds": 60
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "ttl_1",
+      "type": "system",
+      "title": "Expiring soon",
+      "body": "This offer ends in a minute",
+      "data": {},
+      "actions": [],
+      "category": "system",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "ttl_seconds": 60
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "invalid_required",
+  "description": "Invalid required fields: malformed id, empty type, missing title, non-string body.",
+  "input": {
+    "schema_version": "1.0",
+    "id": "bad id!",
+    "type": "",
+    "body": 123,
+    "image": "https://example.com/a.jpg",
+    "extra": 1
+  },
+  "expect": {
+    "valid": false,
+    "errors": [
+      "invalid_format@id",
+      "empty_value@type",
+      "missing_required@title",
+      "invalid_type@body"
+    ],
+    "warnings": ["unknown_field@extra"]
+  }
+}

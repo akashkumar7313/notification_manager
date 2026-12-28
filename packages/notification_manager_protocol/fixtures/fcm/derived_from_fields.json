@@ -1,0 +1,53 @@
+{
+  "name": "derived_from_fields",
+  "description": "No notification_manager_payload: payload derived from notification fields + data, with payload_derived_from_fcm warning.",
+  "remote": {
+    "messageId": "0:1700000000000000%def",
+    "sentTime": 1766908800000,
+    "data": {
+      "notification_manager_type": "promo",
+      "route": "promo_details",
+      "campaign": "winter",
+      "attempts": 2
+    },
+    "notification": {
+      "title": "Winter Sale",
+      "body": "50% off today",
+      "android": {
+        "imageUrl": "https://cdn.example.com/promo.jpg"
+      }
+    }
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "coerced_to_string@data.attempts",
+      "payload_derived_from_fcm@$"
+    ],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "0:1700000000000000%def",
+      "type": "promo",
+      "title": "Winter Sale",
+      "body": "50% off today",
+      "image": "https://cdn.example.com/promo.jpg",
+      "navigation": {
+        "route": "promo_details",
+        "params": {}
+      },
+      "data": {
+        "notification_manager_type": "promo",
+        "route": "promo_details",
+        "campaign": "winter",
+        "attempts": "2"
+      },
+      "actions": [],
+      "category": "promo",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true,
+      "created_at": "2025-12-28T08:00:00.000Z"
+    }
+  }
+}

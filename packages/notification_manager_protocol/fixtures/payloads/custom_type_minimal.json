@@ -1,0 +1,29 @@
+{
+  "name": "custom_type_minimal",
+  "description": "Custom notification type with only required fields; defaults are applied for category, priority, sound and vibration.",
+  "input": {
+    "schema_version": "1.0",
+    "id": "inventory_9",
+    "type": "inventory_alert",
+    "title": "Low stock",
+    "body": "Only 2 units of SKU 9 remain"
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "inventory_9",
+      "type": "inventory_alert",
+      "title": "Low stock",
+      "body": "Only 2 units of SKU 9 remain",
+      "data": {},
+      "actions": [],
+      "category": "inventory_alert",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "embedded_payload",
+  "description": "data.notification_manager_payload is present and valid; it is the single source of truth.",
+  "remote": {
+    "messageId": "0:1700000000000000%abc",
+    "sentTime": 1766908800000,
+    "data": {
+      "notification_manager_payload": "{\"schema_version\":\"1.0\",\"id\":\"order_fcm_1\",\"type\":\"order\",\"title\":\"Order Shipped\",\"body\":\"Your order is on the way\",\"navigation\":{\"route\":\"order_details\",\"params\":{\"order_id\":\"12345\"}},\"data\":{\"order_id\":\"12345\"},\"actions\":[{\"id\":\"track\",\"title\":\"Track Order\"}]}"
+    },
+    "notification": {
+      "title": "Ignored Title",
+      "body": "Ignored body"
+    }
+  },
+  "expect": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "normalized": {
+      "schema_version": "1.0",
+      "id": "order_fcm_1",
+      "type": "order",
+      "title": "Order Shipped",
+      "body": "Your order is on the way",
+      "navigation": {
+        "route": "order_details",
+        "params": {
+          "order_id": "12345"
+        }
+      },
+      "data": {
+        "order_id": "12345"
+      },
+      "actions": [
+        {
+          "id": "track",
+          "title": "Track Order",
+          "destructive": false
+        }
+      ],
+      "category": "order",
+      "priority": "normal",
+      "sound": "default",
+      "vibration": true
+    }
+  }
+}

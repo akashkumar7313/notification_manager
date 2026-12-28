@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notificationmanager.dev/schemas/notification-manager-event-1.0.json",
+  "title": "Notification Manager Event Envelope v1.0",
+  "description": "Analytics event emitted by the Notification Manager SDK. Attributes are flat primitives only; never include message bodies, tokens or personal data.",
+  "type": "object",
+  "required": ["id", "name", "timestamp", "attributes", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "description": "Locally unique event id (evt_<epoch>_<counter>)." },
+    "name": {
+      "type": "string",
+      "enum": [
+        "sdk_initialized",
+        "token_generated",
+        "token_refreshed",
+        "permission_granted",
+        "permission_denied",
+        "notification_received",
+        "notification_displayed",
+        "notification_clicked",
+        "notification_opened",
+        "notification_dismissed",
+        "notification_action_clicked",
+        "notification_delivery_error",
+        "notification_scheduled",
+        "notification_schedule_canceled",
+        "notification_read",
+        "notification_deleted",
+        "inbox_cleared",
+        "inbox_updated",
+        "inbox_synced",
+        "inbox_sync_failed",
+        "inapp_message_impression",
+        "inapp_message_clicked",
+        "inapp_message_dismissed",
+        "inapp_message_display_error",
+        "fiam_trigger_sent",
+        "navigation_queued",
+        "navigation_completed",
+        "navigation_failed",
+        "audio_playback_state_changed",
+        "audio_playback_error"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time", "description": "UTC ISO-8601 timestamp." },
+    "notification_id": { "type": "string", "maxLength": 128 },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean"] },
+      "description": "Flat primitive key/value pairs only."
+    },
+    "source": { "enum": ["sdk", "native", "fcm", "fiam", "custom"] }
+  }
+}
