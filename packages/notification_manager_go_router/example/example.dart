@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:notification_manager_go_router/notification_manager_go_router.dart';
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 
 void main() {
   final router = GoRouter(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

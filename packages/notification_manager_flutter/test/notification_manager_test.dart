@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 
 class _FakePlatform extends NotificationManagerPlatform {
   _FakePlatform({

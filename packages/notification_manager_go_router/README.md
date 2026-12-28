@@ -7,12 +7,12 @@
 </p>
 
 Optional [GoRouter](https://pub.dev/packages/go_router) navigation adapter for the
-[`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk) Flutter SDK.
+[`notification_manager_flutter`](https://pub.dev/packages/notification_manager_flutter) Flutter SDK.
 
 ## Installation
 
 ```bash
-flutter pub add notification_manager_sdk notification_manager_go_router
+flutter pub add notification_manager_flutter notification_manager_go_router
 ```
 
 ## Usage
@@ -20,7 +20,7 @@ flutter pub add notification_manager_sdk notification_manager_go_router
 ```dart
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 import 'package:notification_manager_go_router/notification_manager_go_router.dart';
 
 final router = GoRouter(

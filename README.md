@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pub.dev/packages/notification_manager_sdk"><img src="https://img.shields.io/pub/v/notification_manager_sdk?style=flat-square&color=8B5CF6" alt="Flutter SDK on pub.dev" /></a>
+  <a href="https://pub.dev/packages/notification_manager_flutter"><img src="https://img.shields.io/pub/v/notification_manager_flutter?style=flat-square&color=8B5CF6" alt="Flutter SDK on pub.dev" /></a>
   <a href="https://pub.dev/packages/notification_manager_protocol"><img src="https://img.shields.io/pub/v/notification_manager_protocol?style=flat-square&color=8B5CF6" alt="Dart protocol on pub.dev" /></a>
   <a href="https://pub.dev/packages/notification_manager_platform_interface"><img src="https://img.shields.io/pub/v/notification_manager_platform_interface?style=flat-square&color=8B5CF6" alt="Platform interface on pub.dev" /></a>
   <a href="https://pub.dev/packages/notification_manager_go_router"><img src="https://img.shields.io/pub/v/notification_manager_go_router?style=flat-square&color=8B5CF6" alt="GoRouter adapter on pub.dev" /></a>
@@ -26,8 +26,8 @@
 
 | Platform | Registry | Package | Version | Description |
 | --- | --- | --- | :---: | --- |
-| Flutter | pub.dev | [`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk) | 1.0.1 | App-facing Flutter SDK |
-| Flutter | pub.dev | [`notification_manager_go_router`](https://pub.dev/packages/notification_manager_go_router) | 1.0.1 | GoRouter navigation adapter |
+| Flutter | pub.dev | [`notification_manager_flutter`](https://pub.dev/packages/notification_manager_flutter) | 1.0.2 | Main Flutter SDK (install this) |
+| Flutter | pub.dev | [`notification_manager_go_router`](https://pub.dev/packages/notification_manager_go_router) | 1.0.2 | GoRouter navigation adapter |
 | Dart | pub.dev | [`notification_manager_protocol`](https://pub.dev/packages/notification_manager_protocol) | 1.0.1 | Shared protocol, parser, FCM mapper (Dart) |
 | Flutter | pub.dev | [`notification_manager_platform_interface`](https://pub.dev/packages/notification_manager_platform_interface) | 1.0.1 | Method/event channel codec + Android/iOS engines |
 | React Native | npm | [`notification-manager-react-native`](https://www.npmjs.com/package/notification-manager-react-native) | 1.0.1 | React Native TypeScript SDK |
@@ -58,14 +58,14 @@
 ### Flutter
 
 ```bash
-flutter pub add notification_manager_sdk
+flutter pub add notification_manager_flutter
 # optional GoRouter adapter
 flutter pub add notification_manager_go_router
 ```
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -125,7 +125,7 @@ notificationManager.on((event) => console.log(event.name, event.attributes));
 
 Each package has its own README with detailed setup, API tables, examples, dependencies and
 changelog:
-[Flutter](packages/notification_manager_sdk/README.md) ·
+[Flutter](packages/notification_manager_flutter/README.md) ·
 [GoRouter](packages/notification_manager_go_router/README.md) ·
 [Protocol](packages/notification_manager_protocol/README.md) ·
 [Platform interface](packages/notification_manager_platform_interface/README.md) ·
@@ -140,7 +140,7 @@ changelog:
 packages/
   notification_manager_protocol/            Shared spec: schemas, fixtures, Dart + TS impl
   notification_manager_platform_interface/  Federated platform interface + Kotlin/Swift engines
-  notification_manager_sdk/                 App-facing Flutter SDK (pub.dev)
+  notification_manager_flutter/                 App-facing Flutter SDK (pub.dev)
   notification_manager_go_router/           Optional GoRouter adapter
   notification_manager_react_native/        React Native SDK (npm, TypeScript core)
 docs/

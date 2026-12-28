@@ -9,13 +9,13 @@ All packages are MIT licensed and authored by **Akash Kumar Prajapati**.
 | --- | --- | --- | :---: |
 | pub.dev | `notification_manager_protocol` | `packages/notification_manager_protocol` | 1 |
 | pub.dev | `notification_manager_platform_interface` | `packages/notification_manager_platform_interface` | 2 |
-| pub.dev | `notification_manager_sdk` | `packages/notification_manager_sdk` | 3 |
+| pub.dev | `notification_manager_flutter` | `packages/notification_manager_flutter` | 3 |
 | pub.dev | `notification_manager_go_router` | `packages/notification_manager_go_router` | 4 |
 | npm | `notification-manager-protocol` | `packages/notification_manager_protocol/js` | 1 |
 | npm | `notification-manager-react-native` | `packages/notification_manager_react_native` | 2 |
 
 `notification_manager` on pub.dev is owned by a different package, so the Flutter app-facing
-package is published as `notification_manager_sdk`. `notification-manager` on npm is an
+package is published as `notification_manager_flutter`. `notification-manager` on npm is an
 unpublished legacy name, so the RN package is published as `notification-manager-react-native`.
 
 ## One-time login
@@ -47,7 +47,7 @@ cd packages/notification_manager_react_native
 npm install && npm run typecheck && npm test && npm run lint && npm run build && npm pack --dry-run
 ```
 
-`notification_manager_sdk` and `notification_manager_go_router` use hosted dependency constraints
+`notification_manager_flutter` and `notification_manager_go_router` use hosted dependency constraints
 in `pubspec.yaml` for publishing and local path overrides in `pubspec_overrides.yaml` for
 development. Before the first publish, publish the protocol and platform interface packages first
 so pub.dev can resolve the hosted constraints.
@@ -79,7 +79,7 @@ flutter pub publish --dry-run
 flutter pub publish
 
 # 3. Flutter SDK (wait until protocol + platform interface are indexed)
-cd ../notification_manager_sdk
+cd ../notification_manager_flutter
 flutter pub publish --dry-run
 flutter pub publish
 

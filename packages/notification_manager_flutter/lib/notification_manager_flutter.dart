@@ -6,7 +6,7 @@
 /// (iOS) engines in `notification_manager_platform_interface`.
 ///
 /// ```dart
-/// import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+/// import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 ///
 /// await NotificationManager.instance.configure(NotificationManagerConfig(
 ///   appName: 'MyApp',

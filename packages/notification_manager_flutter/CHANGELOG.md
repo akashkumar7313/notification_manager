@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to `notification_manager_sdk` are documented here. The format follows
+All notable changes to `notification_manager_flutter` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
+
+## 1.0.2 — 2026-12-28
+
+### Changed
+
+- Renamed package from `notification_manager_sdk` to `notification_manager_flutter` for consistent cross-platform naming (`notification_manager_flutter` / `notification-manager-react-native`).
+- Updated imports/docs to use `package:notification_manager_flutter/notification_manager_flutter.dart`.
 
 ## 1.0.1 — 2026-12-28
 

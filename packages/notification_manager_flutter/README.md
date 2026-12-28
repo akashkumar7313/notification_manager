@@ -5,9 +5,9 @@
 <h1 align="center">Notification Manager — Flutter SDK</h1>
 
 <p align="center">
-  <a href="https://pub.dev/packages/notification_manager_sdk"><img src="https://img.shields.io/pub/v/notification_manager_sdk?style=flat-square&color=8B5CF6" alt="pub.dev version" /></a>
-  <a href="https://pub.dev/packages/notification_manager_sdk/score"><img src="https://img.shields.io/pub/points/notification_manager_sdk?style=flat-square&color=22C55E" alt="pub.dev points" /></a>
-  <a href="https://pub.dev/packages/notification_manager_sdk"><img src="https://img.shields.io/pub/likes/notification_manager_sdk?style=flat-square&color=EC4899" alt="pub.dev likes" /></a>
+  <a href="https://pub.dev/packages/notification_manager_flutter"><img src="https://img.shields.io/pub/v/notification_manager_flutter?style=flat-square&color=8B5CF6" alt="pub.dev version" /></a>
+  <a href="https://pub.dev/packages/notification_manager_flutter/score"><img src="https://img.shields.io/pub/points/notification_manager_flutter?style=flat-square&color=22C55E" alt="pub.dev points" /></a>
+  <a href="https://pub.dev/packages/notification_manager_flutter"><img src="https://img.shields.io/pub/likes/notification_manager_flutter?style=flat-square&color=EC4899" alt="pub.dev likes" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
   <a href="https://www.linkedin.com/in/akash-kumar-prajapati/"><img src="https://img.shields.io/badge/author-Akash%20Kumar%20Prajapati-0A66C2?style=flat-square&logo=linkedin" alt="Author" /></a>
 </p>
@@ -41,7 +41,7 @@
 ## Installation
 
 ```bash
-flutter pub add notification_manager_sdk
+flutter pub add notification_manager_flutter
 ```
 
 The SDK declares its own runtime dependencies, so you don't need to add them manually:
@@ -67,7 +67,7 @@ flutter pub add notification_manager_go_router
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:notification_manager_sdk/notification_manager_sdk.dart';
+import 'package:notification_manager_flutter/notification_manager_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

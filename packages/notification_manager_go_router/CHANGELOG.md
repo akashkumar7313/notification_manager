@@ -2,6 +2,12 @@
 
 All notable changes to `notification_manager_go_router` are documented here.
 
+## 1.0.2 — 2026-12-28
+
+### Changed
+
+- Updated dependency from `notification_manager_sdk` to `notification_manager_flutter` (^1.0.2).
+
 ## 1.0.1 — 2026-12-28
 
 ### Changed
