@@ -22,7 +22,9 @@ class NotificationManagerAudioPlaybackState {
     this.errorMessage,
   });
 
-  factory NotificationManagerAudioPlaybackState.fromNative(NotificationManagerAudioNativeState native) {
+  factory NotificationManagerAudioPlaybackState.fromNative(
+    NotificationManagerAudioNativeState native,
+  ) {
     return NotificationManagerAudioPlaybackState(
       status: native.status,
       audioId: native.audioId,
@@ -159,7 +161,8 @@ class NotificationManagerAudioController {
       'allow_insecure_urls': _insecureAllowed,
     };
     try {
-      final NotificationManagerAudioNativeState native = await _platform.audioPlay(request);
+      final NotificationManagerAudioNativeState native = await _platform
+          .audioPlay(request);
       return _apply(native);
     } catch (error) {
       _fail('play', _errorCode(error));
@@ -208,7 +211,8 @@ class NotificationManagerAudioController {
     if (_disposed) return false;
     if (!_state.value.isActive) return true;
     try {
-      final NotificationManagerAudioNativeState native = await _platform.audioStop();
+      final NotificationManagerAudioNativeState native = await _platform
+          .audioStop();
       return _apply(native);
     } catch (error) {
       _fail('stop', _errorCode(error));
@@ -228,7 +232,8 @@ class NotificationManagerAudioController {
     final int duration = _state.value.durationMs;
     if (duration > 0 && target > duration) target = duration;
     try {
-      final NotificationManagerAudioNativeState native = await _platform.audioSeek(target);
+      final NotificationManagerAudioNativeState native = await _platform
+          .audioSeek(target);
       return _apply(native);
     } catch (error) {
       _fail('seek', _errorCode(error));
@@ -241,7 +246,8 @@ class NotificationManagerAudioController {
   Future<NotificationManagerAudioPlaybackState> getPlaybackState() async {
     if (_disposed) return _state.value;
     try {
-      final NotificationManagerAudioNativeState native = await _platform.audioGetState();
+      final NotificationManagerAudioNativeState native = await _platform
+          .audioGetState();
       _apply(native);
     } catch (_) {
       // Keep the last known state; the native player may not exist in tests.
@@ -252,7 +258,8 @@ class NotificationManagerAudioController {
   Future<bool> _control(
     String stage,
     Future<NotificationManagerAudioNativeState> Function() call, {
-    required bool Function(NotificationManagerAudioPlaybackState state) alreadyInState,
+    required bool Function(NotificationManagerAudioPlaybackState state)
+    alreadyInState,
   }) async {
     if (_disposed) return false;
     final NotificationManagerAudioPlaybackState current = _state.value;
@@ -277,9 +284,8 @@ class NotificationManagerAudioController {
 
   bool _apply(NotificationManagerAudioNativeState native) {
     if (_disposed) return false;
-    final NotificationManagerAudioPlaybackState next = NotificationManagerAudioPlaybackState.fromNative(
-      native,
-    );
+    final NotificationManagerAudioPlaybackState next =
+        NotificationManagerAudioPlaybackState.fromNative(native);
     final NotificationManagerAudioPlaybackState previous = _state.value;
     _state.value = next;
     if (next.status == NotificationManagerAudioStatus.error) {
@@ -341,7 +347,8 @@ class NotificationManagerAudioController {
       value.length <= maxLength && !_controlCharacters.hasMatch(value);
 
   String? _urlError(String value, String invalidCode, String unsafeCode) {
-    if (value.isEmpty || value.length > NotificationManagerPayloadLimits.maxUrlLength) {
+    if (value.isEmpty ||
+        value.length > NotificationManagerPayloadLimits.maxUrlLength) {
       return invalidCode;
     }
     final String? scheme = NotifyLinkPolicy.schemeOf(value);

@@ -7,7 +7,12 @@ import 'package:notification_manager_protocol/notification_manager_protocol.dart
 import '../events.dart';
 
 /// Kind of Firebase In-App Messaging lifecycle callback.
-enum NotificationManagerFIAMEventType { impression, clicked, dismissed, displayError }
+enum NotificationManagerFIAMEventType {
+  impression,
+  clicked,
+  dismissed,
+  displayError,
+}
 
 /// Normalised Firebase In-App Messaging callback.
 class NotificationManagerFIAMEvent {

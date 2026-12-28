@@ -181,16 +181,17 @@ class NotificationManagerEvent {
     'source': source,
   };
 
-  factory NotificationManagerEvent.fromMap(Map<String, Object?> map) => NotificationManagerEvent(
-    id: map['id'] as String? ?? '',
-    name: map['name'] as String,
-    timestamp: DateTime.parse(map['timestamp'] as String).toUtc(),
-    notificationId: map['notification_id'] as String?,
-    attributes: map['attributes'] is Map
-        ? Map<String, Object?>.from(map['attributes'] as Map)
-        : const <String, Object?>{},
-    source: map['source'] as String? ?? 'sdk',
-  );
+  factory NotificationManagerEvent.fromMap(Map<String, Object?> map) =>
+      NotificationManagerEvent(
+        id: map['id'] as String? ?? '',
+        name: map['name'] as String,
+        timestamp: DateTime.parse(map['timestamp'] as String).toUtc(),
+        notificationId: map['notification_id'] as String?,
+        attributes: map['attributes'] is Map
+            ? Map<String, Object?>.from(map['attributes'] as Map)
+            : const <String, Object?>{},
+        source: map['source'] as String? ?? 'sdk',
+      );
 
   @override
   String toString() =>

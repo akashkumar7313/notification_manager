@@ -15,7 +15,8 @@ abstract class NotificationManagerInboxStore {
 }
 
 /// Non-persistent store for tests and ephemeral usage.
-class NotificationManagerMemoryInboxStore implements NotificationManagerInboxStore {
+class NotificationManagerMemoryInboxStore
+    implements NotificationManagerInboxStore {
   NotificationManagerMemoryInboxStore([List<NotifyInboxItem>? initial])
     : _serialized = <String>[
         for (final NotifyInboxItem item in initial ?? const <NotifyInboxItem>[])
@@ -49,7 +50,8 @@ class NotificationManagerMemoryInboxStore implements NotificationManagerInboxSto
 
 /// SharedPreferences-backed inbox store. The whole inbox is stored as one JSON
 /// array under [storageKey]. Partially corrupt entries are skipped.
-class NotificationManagerSharedPreferencesInboxStore implements NotificationManagerInboxStore {
+class NotificationManagerSharedPreferencesInboxStore
+    implements NotificationManagerInboxStore {
   NotificationManagerSharedPreferencesInboxStore({
     this.storageKey = 'notification_manager_inbox_v1',
     Future<SharedPreferences> Function()? preferencesFactory,

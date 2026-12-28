@@ -283,16 +283,18 @@ packages:
   notification_manager_platform_interface:
     dependency: "direct main"
     description:
-      path: "../notification_manager_platform_interface"
-      relative: true
-    source: path
+      name: notification_manager_platform_interface
+      sha256: "7ac52af332fed3d3287ea81a1994d4a5ee32b77e68b968c2629971b6440f13f8"
+      url: "https://pub.dev"
+    source: hosted
     version: "1.0.0"
   notification_manager_protocol:
     dependency: "direct main"
     description:
-      path: "../notification_manager_protocol"
-      relative: true
-    source: path
+      name: notification_manager_protocol
+      sha256: "6b2ee7b2000614e9837ba207cc4aa386c81bdd9287a054117e591530ba5ad293"
+      url: "https://pub.dev"
+    source: hosted
     version: "1.0.0"
   objective_c:
     dependency: transitive

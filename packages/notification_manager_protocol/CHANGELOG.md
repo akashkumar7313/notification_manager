@@ -2,6 +2,12 @@
 
 All notable changes to `notification_manager_protocol` are documented here.
 
+## 1.0.1 — 2026-12-28
+
+### Changed
+
+- Reformatted Dart sources to satisfy `dart format`; static analysis is now clean.
+
 ## 1.0.0 — 2026-12-28
 
 ### Added

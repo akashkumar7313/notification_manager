@@ -38,8 +38,10 @@ class NotificationManagerNavigationManager {
   final NotificationManagerEventBus _events;
   final DateTime Function() _clock;
 
-  final List<NotificationManagerNavigationAdapter> _adapters = <NotificationManagerNavigationAdapter>[];
-  final Map<NotificationManagerNavigationAdapter, StreamSubscription<bool>> _readinessSubs =
+  final List<NotificationManagerNavigationAdapter> _adapters =
+      <NotificationManagerNavigationAdapter>[];
+  final Map<NotificationManagerNavigationAdapter, StreamSubscription<bool>>
+  _readinessSubs =
       <NotificationManagerNavigationAdapter, StreamSubscription<bool>>{};
   final List<_QueueEntry> _pending = <_QueueEntry>[];
 

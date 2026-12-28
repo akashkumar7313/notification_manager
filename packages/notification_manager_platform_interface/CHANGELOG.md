@@ -2,6 +2,14 @@
 
 All notable changes to `notification_manager_platform_interface` are documented here.
 
+## 1.0.1 — 2026-12-28
+
+### Changed
+
+- Reformatted Dart sources to satisfy `dart format`; static analysis is now clean.
+- Moved the iOS Swift sources into `ios/notification_manager_platform_interface/Sources/notification_manager_platform_interface`
+  and added `Package.swift` so the iOS plugin also builds with Swift Package Manager.
+
 ## 1.0.0 — 2026-12-28
 
 ### Added

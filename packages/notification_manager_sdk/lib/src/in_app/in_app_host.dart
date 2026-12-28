@@ -40,10 +40,12 @@ class NotificationManagerInAppHost extends StatefulWidget {
   final Widget child;
 
   @override
-  State<NotificationManagerInAppHost> createState() => _NotificationManagerInAppHostState();
+  State<NotificationManagerInAppHost> createState() =>
+      _NotificationManagerInAppHostState();
 }
 
-class _NotificationManagerInAppHostState extends State<NotificationManagerInAppHost>
+class _NotificationManagerInAppHostState
+    extends State<NotificationManagerInAppHost>
     with WidgetsBindingObserver {
   String _direction = NotificationManagerInAppPosition.top;
 
@@ -142,7 +144,8 @@ class _NotificationManagerInAppHostState extends State<NotificationManagerInAppH
           child: AnimatedBuilder(
             animation: controller,
             builder: (BuildContext context, Widget? _) {
-              final NotificationManagerInAppMessage? message = controller.current;
+              final NotificationManagerInAppMessage? message =
+                  controller.current;
               if (message != null) {
                 _direction = message.isModal ? 'modal' : message.position;
               }
@@ -168,7 +171,9 @@ class _NotificationManagerInAppHostState extends State<NotificationManagerInAppH
                       _transition(child, anim, animation),
                   child: message == null
                       ? const SizedBox.shrink(
-                          key: ValueKey<String>('notification_manager_inapp_empty'),
+                          key: ValueKey<String>(
+                            'notification_manager_inapp_empty',
+                          ),
                         )
                       : _InAppMessageLayer(
                           key: ValueKey<int>(message.entryId),
@@ -198,13 +203,17 @@ class _InAppMessageLayer extends StatelessWidget {
   final NotificationManagerInAppController controller;
   final NotificationManagerInAppConfig config;
 
-  Widget _withDismissDrag(NotificationManagerInAppActions actions, Widget child) {
+  Widget _withDismissDrag(
+    NotificationManagerInAppActions actions,
+    Widget child,
+  ) {
     if (!message.dismissible || message.isModal) return child;
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onVerticalDragEnd: (DragEndDetails details) {
         final double velocity = details.primaryVelocity ?? 0;
-        final bool dismiss = message.position == NotificationManagerInAppPosition.top
+        final bool dismiss =
+            message.position == NotificationManagerInAppPosition.top
             ? velocity < -150
             : velocity > 150;
         if (dismiss) actions.dismiss();
@@ -216,17 +225,21 @@ class _InAppMessageLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NotificationManagerInAppTheme theme = config.theme;
-    final NotificationManagerInAppActions actions = NotificationManagerInAppActions(
-      tap: () => controller.tap(message.entryId),
-      selectAction: (String actionId) =>
-          controller.selectAction(actionId, entryId: message.entryId),
-      dismiss: () =>
-          controller.dismiss(NotificationManagerInAppDismissReason.user, message.entryId),
-    );
+    final NotificationManagerInAppActions actions =
+        NotificationManagerInAppActions(
+          tap: () => controller.tap(message.entryId),
+          selectAction: (String actionId) =>
+              controller.selectAction(actionId, entryId: message.entryId),
+          dismiss: () => controller.dismiss(
+            NotificationManagerInAppDismissReason.user,
+            message.entryId,
+          ),
+        );
 
     final NotificationManagerInAppCustomBuilder? customBuilder = config.builder;
     final bool isFullscreen =
-        customBuilder == null && message.style == NotificationManagerStyles.fullscreen;
+        customBuilder == null &&
+        message.style == NotificationManagerStyles.fullscreen;
 
     final Widget content = customBuilder != null
         ? Material(
@@ -284,7 +297,8 @@ class _InAppMessageLayer extends StatelessWidget {
       );
     }
 
-    final Alignment alignment = message.position == NotificationManagerInAppPosition.bottom
+    final Alignment alignment =
+        message.position == NotificationManagerInAppPosition.bottom
         ? Alignment.bottomCenter
         : Alignment.topCenter;
     return SafeArea(

@@ -23,7 +23,8 @@ typedef NotificationManagerDeepLinkResolver = String? Function(Uri uri);
 /// Add [observer] to the `MaterialApp`/`WidgetsApp` `navigatorObservers` so
 /// cold-start navigation queued before the first frame is flushed as soon as
 /// the initial route is pushed. Calling [markReady] manually also works.
-class NotificationManagerNavigatorAdapter implements NotificationManagerNavigationAdapter {
+class NotificationManagerNavigatorAdapter
+    implements NotificationManagerNavigationAdapter {
   NotificationManagerNavigatorAdapter(
     this.navigatorKey, {
     this.deepLinkResolver,
@@ -37,7 +38,9 @@ class NotificationManagerNavigatorAdapter implements NotificationManagerNavigati
   final String name;
 
   final StreamController<bool> _readiness = StreamController<bool>.broadcast();
-  late final NavigatorObserver observer = _NotificationManagerNavigatorObserver(this);
+  late final NavigatorObserver observer = _NotificationManagerNavigatorObserver(
+    this,
+  );
 
   @override
   Future<bool> get isReady async => navigatorKey.currentState != null;

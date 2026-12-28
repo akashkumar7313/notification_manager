@@ -205,7 +205,8 @@ class NotifyPayload {
     final inAppRaw = map['in_app'];
     final createdRaw = map['created_at'];
     return NotifyPayload(
-      schemaVersion: map['schema_version'] as String? ?? notificationManagerSchemaVersion,
+      schemaVersion:
+          map['schema_version'] as String? ?? notificationManagerSchemaVersion,
       id: map['id'] as String,
       type: map['type'] as String,
       title: map['title'] as String,
@@ -226,7 +227,8 @@ class NotifyPayload {
           : const <NotifyAction>[],
       category: map['category'] as String? ?? map['type'] as String,
       channel: map['channel'] as String?,
-      priority: map['priority'] as String? ?? NotificationManagerPriority.normal,
+      priority:
+          map['priority'] as String? ?? NotificationManagerPriority.normal,
       sound: map['sound'] as String? ?? NotificationManagerSound.defaultSound,
       vibration: map['vibration'] as bool? ?? true,
       group: map['group'] as String?,
@@ -276,5 +278,6 @@ class NotifyParseResult {
   bool get isValid => payload != null && errors.isEmpty;
 
   /// First error, convenient for events/logging.
-  NotificationManagerIssue? get firstError => errors.isEmpty ? null : errors.first;
+  NotificationManagerIssue? get firstError =>
+      errors.isEmpty ? null : errors.first;
 }

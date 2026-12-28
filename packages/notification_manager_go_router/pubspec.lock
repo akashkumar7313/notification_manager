@@ -318,25 +318,28 @@ packages:
     source: hosted
     version: "1.19.0"
   notification_manager_platform_interface:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../notification_manager_platform_interface"
-      relative: true
-    source: path
+      name: notification_manager_platform_interface
+      sha256: "7ac52af332fed3d3287ea81a1994d4a5ee32b77e68b968c2629971b6440f13f8"
+      url: "https://pub.dev"
+    source: hosted
     version: "1.0.0"
   notification_manager_protocol:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../notification_manager_protocol"
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: notification_manager_protocol
+      sha256: c5fc54f0474b8968dfcb7ce832a8b42f412d538dc5fc280618dfd3ce8add44e6
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   notification_manager_sdk:
     dependency: "direct main"
     description:
-      path: "../notification_manager_sdk"
-      relative: true
-    source: path
+      name: notification_manager_sdk
+      sha256: ac565d6a89a3cb0d8ce96b99e51910bf829a3e4179ffc4233ef78ecc123e28a7
+      url: "https://pub.dev"
+    source: hosted
     version: "1.0.0"
   objective_c:
     dependency: transitive

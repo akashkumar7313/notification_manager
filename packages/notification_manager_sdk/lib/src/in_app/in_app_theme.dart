@@ -54,17 +54,18 @@ class NotificationManagerInAppTheme {
   });
 
   /// A dark variant matching the default layout.
-  static const NotificationManagerInAppTheme dark = NotificationManagerInAppTheme(
-    backgroundColor: Color(0xFF111827),
-    secondaryBackgroundColor: Color(0xFF1F2937),
-    accentColor: Color(0xFF60A5FA),
-    onAccentColor: Color(0xFF0B1220),
-    textColor: Color(0xFFF9FAFB),
-    secondaryTextColor: Color(0xFFD1D5DB),
-    closeButtonColor: Color(0xFF9CA3AF),
-    borderColor: Color(0xFF374151),
-    barrierColor: Color(0xB3000000),
-  );
+  static const NotificationManagerInAppTheme dark =
+      NotificationManagerInAppTheme(
+        backgroundColor: Color(0xFF111827),
+        secondaryBackgroundColor: Color(0xFF1F2937),
+        accentColor: Color(0xFF60A5FA),
+        onAccentColor: Color(0xFF0B1220),
+        textColor: Color(0xFFF9FAFB),
+        secondaryTextColor: Color(0xFFD1D5DB),
+        closeButtonColor: Color(0xFF9CA3AF),
+        borderColor: Color(0xFF374151),
+        barrierColor: Color(0xB3000000),
+      );
 
   final Color backgroundColor;
   final Color secondaryBackgroundColor;
@@ -173,7 +174,10 @@ IconData notificationManagerIconFor(String? key) {
 }
 
 /// Colour paired with a built-in icon key.
-Color notificationManagerIconColorFor(String? key, NotificationManagerInAppTheme theme) {
+Color notificationManagerIconColorFor(
+  String? key,
+  NotificationManagerInAppTheme theme,
+) {
   switch (key) {
     case 'success':
       return theme.successColor;

@@ -660,7 +660,9 @@ class _ImageStyle extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Icon(
-                    notificationManagerIconFor(_iconKeyFor(payload, NotificationManagerStyles.promo)),
+                    notificationManagerIconFor(
+                      _iconKeyFor(payload, NotificationManagerStyles.promo),
+                    ),
                     size: 52,
                     color: theme.onAccentColor,
                   ),
@@ -772,7 +774,10 @@ class _FullscreenStyle extends StatelessWidget {
                             child: _iconBubble(
                               context,
                               config,
-                              _iconKeyFor(payload, NotificationManagerStyles.promo),
+                              _iconKeyFor(
+                                payload,
+                                NotificationManagerStyles.promo,
+                              ),
                               104,
                             ),
                           ),

@@ -103,7 +103,10 @@ void main() {
       final router = GoRouter(
         routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())],
       );
-      final adapter = NotificationManagerGoRouterAdapter(router: router, name: 'custom');
+      final adapter = NotificationManagerGoRouterAdapter(
+        router: router,
+        name: 'custom',
+      );
       expect(adapter.name, 'custom');
     });
   });

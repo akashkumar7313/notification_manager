@@ -34,11 +34,15 @@ class NotificationManagerInAppController extends ChangeNotifier {
   final NotificationManagerInAppConfig _config;
   final NotificationManagerEventBus _events;
   final void Function(NotificationManagerInAppMessage message)? _onTap;
-  final void Function(NotificationManagerInAppMessage message, NotifyAction action)?
+  final void Function(
+    NotificationManagerInAppMessage message,
+    NotifyAction action,
+  )?
   _onAction;
   final DateTime Function() _clock;
 
-  final Queue<NotificationManagerInAppMessage> _pending = Queue<NotificationManagerInAppMessage>();
+  final Queue<NotificationManagerInAppMessage> _pending =
+      Queue<NotificationManagerInAppMessage>();
 
   NotificationManagerInAppMessage? _current;
   int _nextEntryId = 0;
@@ -100,7 +104,9 @@ class NotificationManagerInAppController extends ChangeNotifier {
   bool requestDisplay(NotifyPayload payload) {
     if (_disposed || !isEligible(payload)) return false;
     final inApp = payload.inApp;
-    final String style = normalizeNotificationManagerInAppStyle(payload.effectiveStyle);
+    final String style = normalizeNotificationManagerInAppStyle(
+      payload.effectiveStyle,
+    );
     String position = inApp?.position ?? _config.defaultPosition;
     if (position != NotificationManagerInAppPosition.top &&
         position != NotificationManagerInAppPosition.bottom) {
@@ -212,7 +218,8 @@ class NotificationManagerInAppController extends ChangeNotifier {
   /// [NotificationManagerInAppDismissReason.programmatic]; taps and actions are reported as
   /// `inapp_message_clicked` instead.
   void dismiss([
-    NotificationManagerInAppDismissReason reason = NotificationManagerInAppDismissReason.user,
+    NotificationManagerInAppDismissReason reason =
+        NotificationManagerInAppDismissReason.user,
     int? entryId,
   ]) {
     final NotificationManagerInAppMessage? message = _guardedCurrent(entryId);
@@ -343,15 +350,19 @@ class NotificationManagerInAppController extends ChangeNotifier {
     _timerStartedAt = null;
   }
 
-  Map<String, Object?> _messageAttributes(NotificationManagerInAppMessage message) =>
-      <String, Object?>{
-        'source': 'in_app',
-        'style': message.style,
-        'type': message.payload.type,
-        'position': message.isModal ? 'center' : message.position,
-      };
+  Map<String, Object?> _messageAttributes(
+    NotificationManagerInAppMessage message,
+  ) => <String, Object?>{
+    'source': 'in_app',
+    'style': message.style,
+    'type': message.payload.type,
+    'position': message.isModal ? 'center' : message.position,
+  };
 
-  void _emitClicked(NotificationManagerInAppMessage message, {NotifyAction? action}) {
+  void _emitClicked(
+    NotificationManagerInAppMessage message, {
+    NotifyAction? action,
+  }) {
     _events.emitNamed(
       NotificationManagerEventNames.inAppMessageClicked,
       notificationId: message.payload.id,

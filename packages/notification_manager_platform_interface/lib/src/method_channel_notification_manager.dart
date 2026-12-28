@@ -161,11 +161,12 @@ class MethodChannelNotificationManager extends NotificationManagerPlatform {
   }
 
   @override
-  Future<List<NotificationManagerNotificationChannel>> getNotificationChannels() async {
+  Future<List<NotificationManagerNotificationChannel>>
+  getNotificationChannels() async {
     final raw = await _invoke<Object?>('getNotificationChannels');
-    return asMapList(
-      raw,
-    ).map(NotificationManagerNotificationChannel.fromMap).toList(growable: false);
+    return asMapList(raw)
+        .map(NotificationManagerNotificationChannel.fromMap)
+        .toList(growable: false);
   }
 
   @override
@@ -189,7 +190,10 @@ class MethodChannelNotificationManager extends NotificationManagerPlatform {
     return asStringMap(raw);
   }
 
-  Future<NotificationManagerAudioNativeState> _audio(String method, [Object? args]) async {
+  Future<NotificationManagerAudioNativeState> _audio(
+    String method, [
+    Object? args,
+  ]) async {
     final raw =
         asStringMap(await _invoke<Object?>(method, args)) ??
         const <String, Object?>{};
@@ -197,24 +201,29 @@ class MethodChannelNotificationManager extends NotificationManagerPlatform {
   }
 
   @override
-  Future<NotificationManagerAudioNativeState> audioPlay(Map<String, Object?> request) =>
-      _audio('audioPlay', request);
+  Future<NotificationManagerAudioNativeState> audioPlay(
+    Map<String, Object?> request,
+  ) => _audio('audioPlay', request);
 
   @override
-  Future<NotificationManagerAudioNativeState> audioPause() => _audio('audioPause');
+  Future<NotificationManagerAudioNativeState> audioPause() =>
+      _audio('audioPause');
 
   @override
-  Future<NotificationManagerAudioNativeState> audioResume() => _audio('audioResume');
+  Future<NotificationManagerAudioNativeState> audioResume() =>
+      _audio('audioResume');
 
   @override
-  Future<NotificationManagerAudioNativeState> audioStop() => _audio('audioStop');
+  Future<NotificationManagerAudioNativeState> audioStop() =>
+      _audio('audioStop');
 
   @override
   Future<NotificationManagerAudioNativeState> audioSeek(int positionMs) =>
       _audio('audioSeek', <String, Object?>{'position_ms': positionMs});
 
   @override
-  Future<NotificationManagerAudioNativeState> audioGetState() => _audio('audioGetState');
+  Future<NotificationManagerAudioNativeState> audioGetState() =>
+      _audio('audioGetState');
 
   @override
   Stream<Map<String, Object?>> get events {

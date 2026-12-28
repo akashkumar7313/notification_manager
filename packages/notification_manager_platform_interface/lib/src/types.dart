@@ -96,12 +96,16 @@ class NotificationManagerNotificationChannel {
     'badge': badge,
   };
 
-  factory NotificationManagerNotificationChannel.fromMap(Map<String, Object?> map) {
+  factory NotificationManagerNotificationChannel.fromMap(
+    Map<String, Object?> map,
+  ) {
     return NotificationManagerNotificationChannel(
       id: map['id'] as String? ?? '',
       name: map['name'] as String? ?? '',
       description: map['description'] as String?,
-      importance: NotificationManagerChannelImportance.fromWire(map['importance']),
+      importance: NotificationManagerChannelImportance.fromWire(
+        map['importance'],
+      ),
       sound: map['sound'] as String? ?? 'default',
       vibration: map['vibration'] as bool? ?? true,
       lights: map['lights'] as bool? ?? true,
@@ -203,7 +207,9 @@ class NotificationManagerAudioNativeState {
     'error_message': errorMessage,
   };
 
-  factory NotificationManagerAudioNativeState.fromMap(Map<String, Object?> map) {
+  factory NotificationManagerAudioNativeState.fromMap(
+    Map<String, Object?> map,
+  ) {
     int intOf(Object? value) =>
         value is int ? value : (value is num ? value.toInt() : 0);
     return NotificationManagerAudioNativeState(

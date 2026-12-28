@@ -28,7 +28,10 @@ class _FakePlatform extends NotificationManagerPlatform {
   @override
   Future<NotificationManagerShowResult> showLocalNotification(
     Map<String, Object?> request,
-  ) async => const NotificationManagerShowResult(displayed: true, notificationId: 'n1');
+  ) async => const NotificationManagerShowResult(
+    displayed: true,
+    notificationId: 'n1',
+  );
 
   @override
   Future<void> scheduleLocalNotification(Map<String, Object?> request) async {}
@@ -52,8 +55,8 @@ class _FakePlatform extends NotificationManagerPlatform {
   Future<void> deleteNotificationChannel(String id) async {}
 
   @override
-  Future<List<NotificationManagerNotificationChannel>> getNotificationChannels() async =>
-      const [];
+  Future<List<NotificationManagerNotificationChannel>>
+  getNotificationChannels() async => const [];
 
   @override
   Future<void> setBadgeCount(int count) async {}
@@ -74,15 +77,21 @@ class _FakePlatform extends NotificationManagerPlatform {
 
   @override
   Future<NotificationManagerAudioNativeState> audioPause() async =>
-      const NotificationManagerAudioNativeState(status: NotificationManagerAudioStatus.paused);
+      const NotificationManagerAudioNativeState(
+        status: NotificationManagerAudioStatus.paused,
+      );
 
   @override
   Future<NotificationManagerAudioNativeState> audioResume() async =>
-      const NotificationManagerAudioNativeState(status: NotificationManagerAudioStatus.playing);
+      const NotificationManagerAudioNativeState(
+        status: NotificationManagerAudioStatus.playing,
+      );
 
   @override
   Future<NotificationManagerAudioNativeState> audioStop() async =>
-      const NotificationManagerAudioNativeState(status: NotificationManagerAudioStatus.stopped);
+      const NotificationManagerAudioNativeState(
+        status: NotificationManagerAudioStatus.stopped,
+      );
 
   @override
   Future<NotificationManagerAudioNativeState> audioSeek(int positionMs) async =>
@@ -93,7 +102,9 @@ class _FakePlatform extends NotificationManagerPlatform {
 
   @override
   Future<NotificationManagerAudioNativeState> audioGetState() async =>
-      const NotificationManagerAudioNativeState(status: NotificationManagerAudioStatus.idle);
+      const NotificationManagerAudioNativeState(
+        status: NotificationManagerAudioStatus.idle,
+      );
 
   @override
   Stream<Map<String, Object?>> get events =>
@@ -133,9 +144,15 @@ void main() {
         NotificationManagerPermissionStatus.unknown,
       );
       expect(NotificationManagerPermissionStatus.granted.isAuthorized, isTrue);
-      expect(NotificationManagerPermissionStatus.provisional.isAuthorized, isTrue);
+      expect(
+        NotificationManagerPermissionStatus.provisional.isAuthorized,
+        isTrue,
+      );
       expect(NotificationManagerPermissionStatus.denied.isAuthorized, isFalse);
-      expect(NotificationManagerPermissionStatus.notDetermined.isAuthorized, isFalse);
+      expect(
+        NotificationManagerPermissionStatus.notDetermined.isAuthorized,
+        isFalse,
+      );
     });
 
     test('channel survives a map round-trip', () {
@@ -212,17 +229,21 @@ void main() {
         Map<String, Object?>.from(state.toMap()),
       );
       expect(again.toMap(), state.toMap());
-      final tolerant = NotificationManagerAudioNativeState.fromMap(<String, Object?>{
-        'status': 'paused',
-        'position_ms': 12.0,
-        'duration_ms': 99,
-      });
+      final tolerant = NotificationManagerAudioNativeState.fromMap(
+        <String, Object?>{
+          'status': 'paused',
+          'position_ms': 12.0,
+          'duration_ms': 99,
+        },
+      );
       expect(tolerant.status, NotificationManagerAudioStatus.paused);
       expect(tolerant.positionMs, 12);
       expect(tolerant.durationMs, 99);
       expect(tolerant.isActive, isTrue);
       expect(
-        NotificationManagerAudioNativeState.fromMap(const <String, Object?>{}).status,
+        NotificationManagerAudioNativeState.fromMap(
+          const <String, Object?>{},
+        ).status,
         NotificationManagerAudioStatus.idle,
       );
       expect(
@@ -445,7 +466,10 @@ void main() {
 
       final channels = await platform!.getNotificationChannels();
       expect(channels.single.id, 'c1');
-      expect(channels.single.importance, NotificationManagerChannelImportance.high);
+      expect(
+        channels.single.importance,
+        NotificationManagerChannelImportance.high,
+      );
 
       expect(await platform!.getBadgeCount(), 7);
       await platform!.setBadgeCount(3);

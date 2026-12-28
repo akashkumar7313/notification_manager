@@ -4,6 +4,13 @@ All notable changes to `notification-manager-react-native` are documented here. 
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+
+## 1.0.1 — 2026-12-28
+
+### Changed
+
+- Version bump to 1.0.1 to match the Notification Manager Dart packages.
+
 ## 1.0.0 — 2026-12-28
 
 ### Added

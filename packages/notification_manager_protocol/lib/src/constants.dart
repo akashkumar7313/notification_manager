@@ -184,4 +184,5 @@ class NotificationManagerFcmKeys {
 
 /// Default Android notification channel id used when neither the payload nor
 /// the SDK configuration defines one.
-const String notificationManagerDefaultChannelId = 'notification_manager_default';
+const String notificationManagerDefaultChannelId =
+    'notification_manager_default';

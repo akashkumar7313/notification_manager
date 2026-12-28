@@ -4,6 +4,12 @@ All notable changes to `notification_manager_sdk` are documented here. The forma
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 — 2026-12-28
+
+### Changed
+
+- Reformatted Dart sources to satisfy `dart format`; static analysis is now clean; fixed a lint in `normalizeNotificationManagerInAppStyle`.
+
 ## 1.0.0 — 2026-12-28
 
 ### Added

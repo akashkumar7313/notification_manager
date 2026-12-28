@@ -6,12 +6,14 @@ import 'package:notification_manager_sdk/notification_manager_sdk.dart';
 void main() {
   final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('Home'))),
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const Scaffold(body: Text('Home')),
+      ),
       GoRoute(
         path: '/orders/:id',
-        builder: (_, state) => Scaffold(
-          body: Text('Order ${state.pathParameters['id']}'),
-        ),
+        builder: (_, state) =>
+            Scaffold(body: Text('Order ${state.pathParameters['id']}')),
       ),
     ],
   );

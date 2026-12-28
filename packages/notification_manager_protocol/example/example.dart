@@ -21,9 +21,6 @@ void main() {
     print('warning: ${warning.code} at ${warning.path}');
   }
 
-  final message = NotifyFcmCodec.toFcmMessage(
-    payload,
-    token: 'device-token',
-  );
+  final message = NotifyFcmCodec.toFcmMessage(payload, token: 'device-token');
   print(message);
 }

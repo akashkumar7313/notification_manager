@@ -67,7 +67,13 @@ enum NotificationManagerInAppDismissReason {
 /// Maps a requested style string to a style the built-in UI can render.
 /// Unknown styles fall back to [NotificationManagerStyles.card].
 String normalizeNotificationManagerInAppStyle(String? style) {
-  if (style == null) return NotificationManagerStyles.card;
-  if (style == NotificationManagerStyles.none) return NotificationManagerStyles.none;
-  return NotificationManagerStyles.all.contains(style) ? style : NotificationManagerStyles.card;
+  if (style == null) {
+    return NotificationManagerStyles.card;
+  }
+  if (style == NotificationManagerStyles.none) {
+    return NotificationManagerStyles.none;
+  }
+  return NotificationManagerStyles.all.contains(style)
+      ? style
+      : NotificationManagerStyles.card;
 }

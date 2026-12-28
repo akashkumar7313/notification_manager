@@ -1,6 +1,6 @@
 {
   "name": "notification-manager-protocol",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared Notification Manager notification payload, event and inbox protocol (v1.0). TypeScript implementation mirroring the Dart package.",
   "license": "MIT",
   "author": "Akash Kumar Prajapati (https://www.linkedin.com/in/akash-kumar-prajapati/)",

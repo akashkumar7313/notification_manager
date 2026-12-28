@@ -65,7 +65,10 @@ class FirebaseMessagingTransport implements NotificationManagerPushTransport {
     } on FirebaseException catch (error) {
       throw NotificationManagerTransportException('token', error.code);
     } catch (error) {
-      throw NotificationManagerTransportException('token', error.runtimeType.toString());
+      throw NotificationManagerTransportException(
+        'token',
+        error.runtimeType.toString(),
+      );
     }
   }
 
@@ -90,7 +93,10 @@ class FirebaseMessagingTransport implements NotificationManagerPushTransport {
           .getInitialMessage();
       return message == null ? null : remoteMessageToMap(message);
     } on FirebaseException catch (error) {
-      throw NotificationManagerTransportException('initial_message', error.code);
+      throw NotificationManagerTransportException(
+        'initial_message',
+        error.code,
+      );
     } catch (error) {
       throw NotificationManagerTransportException(
         'initial_message',

@@ -85,7 +85,8 @@ class NotificationManager {
   late final NotificationManagerFIAM _fiam;
 
   NotificationManagerConfig? _config;
-  NotificationManagerProtocolOptions _options = const NotificationManagerProtocolOptions();
+  NotificationManagerProtocolOptions _options =
+      const NotificationManagerProtocolOptions();
   NotificationManagerDeduplicator? _dedup;
   NotificationManagerInboxManager? _inbox;
   NotificationManagerNavigationManager? _navigation;
@@ -103,7 +104,8 @@ class NotificationManager {
   bool _disposed = false;
   bool _transportReady = false;
   String? _token;
-  NotificationManagerPermissionStatus _permissionStatus = NotificationManagerPermissionStatus.unknown;
+  NotificationManagerPermissionStatus _permissionStatus =
+      NotificationManagerPermissionStatus.unknown;
 
   /// Whether [configure] completed on this instance.
   bool get isConfigured => _configured;
@@ -180,7 +182,10 @@ class NotificationManager {
       allowInsecureUrls: config.allowInsecureUrls,
       allowedLinkSchemes: List<String>.unmodifiable(config.allowedLinkSchemes),
     );
-    _dedup = NotificationManagerDeduplicator(window: config.dedupWindow, clock: _clock);
+    _dedup = NotificationManagerDeduplicator(
+      window: config.dedupWindow,
+      clock: _clock,
+    );
     _inbox = NotificationManagerInboxManager(
       store:
           _inboxStore ??
@@ -199,7 +204,8 @@ class NotificationManager {
       events: _bus,
       clock: _clock,
     );
-    for (final NotificationManagerNavigationAdapter adapter in _pendingAdapters) {
+    for (final NotificationManagerNavigationAdapter adapter
+        in _pendingAdapters) {
       _navigation!.addAdapter(adapter);
     }
     _pendingAdapters.clear();
@@ -427,7 +433,9 @@ class NotificationManager {
   /// throws. A displayed notification is also stored in the inbox
   /// ([NotificationManagerInboxSource.local]) and reported as `notification_displayed`
   /// (`source: local`).
-  Future<NotificationManagerShowResult> showLocalNotification(NotifyPayload payload) async {
+  Future<NotificationManagerShowResult> showLocalNotification(
+    NotifyPayload payload,
+  ) async {
     config;
     final String? invalid = _validatePayload(payload);
     if (invalid != null) {
@@ -435,11 +443,13 @@ class NotificationManager {
       return NotificationManagerShowResult(displayed: false, error: invalid);
     }
     try {
-      final NotificationManagerShowResult result = await _platform.showLocalNotification(
-        <String, Object?>{'payload': payload.toMap()},
-      );
+      final NotificationManagerShowResult result = await _platform
+          .showLocalNotification(<String, Object?>{'payload': payload.toMap()});
       if (result.displayed) {
-        await _inbox!.addPayload(payload, source: NotificationManagerInboxSource.local);
+        await _inbox!.addPayload(
+          payload,
+          source: NotificationManagerInboxSource.local,
+        );
         _bus.emitNamed(
           NotificationManagerEventNames.notificationDisplayed,
           notificationId: payload.id,
@@ -494,7 +504,10 @@ class NotificationManager {
       );
       return false;
     }
-    await _inbox!.addPayload(payload, source: NotificationManagerInboxSource.local);
+    await _inbox!.addPayload(
+      payload,
+      source: NotificationManagerInboxSource.local,
+    );
     final int delayMs = scheduledAt.difference(_clock()).inMilliseconds;
     _bus.emitNamed(
       NotificationManagerEventNames.notificationScheduled,
@@ -628,7 +641,8 @@ class NotificationManager {
 
   /// Lists Android notification channels; always empty on iOS. Returns an empty
   /// list on native failure.
-  Future<List<NotificationManagerNotificationChannel>> getNotificationChannels() async {
+  Future<List<NotificationManagerNotificationChannel>>
+  getNotificationChannels() async {
     config;
     try {
       return await _platform.getNotificationChannels();
@@ -768,7 +782,10 @@ class NotificationManager {
       },
     );
 
-    await _inbox!.addPayload(payload, source: NotificationManagerInboxSource.fcm);
+    await _inbox!.addPayload(
+      payload,
+      source: NotificationManagerInboxSource.fcm,
+    );
 
     final NotificationManagerInAppController? inApp = _inApp;
     final bool shownInApp = inApp != null && inApp.requestDisplay(payload);
@@ -779,9 +796,8 @@ class NotificationManager {
 
   Future<void> _showForegroundSystemNotification(NotifyPayload payload) async {
     try {
-      final NotificationManagerShowResult result = await _platform.showLocalNotification(
-        <String, Object?>{'payload': payload.toMap()},
-      );
+      final NotificationManagerShowResult result = await _platform
+          .showLocalNotification(<String, Object?>{'payload': payload.toMap()});
       if (result.displayed) {
         _bus.emitNamed(
           NotificationManagerEventNames.notificationDisplayed,
@@ -870,7 +886,9 @@ class NotificationManager {
         final Map<String, Object?>? state = _asStringMap(event['state']);
         final NotificationManagerAudioController? audio = _audio;
         if (state != null && audio != null) {
-          audio.handleNativeState(NotificationManagerAudioNativeState.fromMap(state));
+          audio.handleNativeState(
+            NotificationManagerAudioNativeState.fromMap(state),
+          );
         }
     }
   }
@@ -879,7 +897,10 @@ class NotificationManager {
     unawaited(_processClick(message.payload, via: 'in_app', coldStart: false));
   }
 
-  void _onInAppAction(NotificationManagerInAppMessage message, NotifyAction action) {
+  void _onInAppAction(
+    NotificationManagerInAppMessage message,
+    NotifyAction action,
+  ) {
     unawaited(
       _processClick(
         message.payload,

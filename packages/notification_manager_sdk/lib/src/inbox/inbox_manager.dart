@@ -166,7 +166,9 @@ class NotificationManagerInboxManager extends ChangeNotifier {
     final int index = _items.indexWhere((NotifyInboxItem i) => i.id == id);
     if (index < 0 || _items[index].read) return false;
     _items[index] = _items[index].copyWith(read: true);
-    _pendingChanges.add(NotificationManagerInboxStateChange(id: id, read: true));
+    _pendingChanges.add(
+      NotificationManagerInboxStateChange(id: id, read: true),
+    );
     await _persist();
     _notify();
     if (emitEvent) {
@@ -231,7 +233,9 @@ class NotificationManagerInboxManager extends ChangeNotifier {
     final int index = _items.indexWhere((NotifyInboxItem i) => i.id == id);
     if (index < 0) return false;
     _items.removeAt(index);
-    _pendingChanges.add(NotificationManagerInboxStateChange(id: id, deleted: true));
+    _pendingChanges.add(
+      NotificationManagerInboxStateChange(id: id, deleted: true),
+    );
     await _persist();
     _notify();
     _events.emitNamed(
@@ -248,7 +252,9 @@ class NotificationManagerInboxManager extends ChangeNotifier {
     final int removed = _items.length;
     if (removed == 0) return 0;
     for (final NotifyInboxItem item in _items) {
-      _pendingChanges.add(NotificationManagerInboxStateChange(id: item.id, deleted: true));
+      _pendingChanges.add(
+        NotificationManagerInboxStateChange(id: item.id, deleted: true),
+      );
     }
     _items.clear();
     await _persist();
@@ -308,7 +314,9 @@ class NotificationManagerInboxManager extends ChangeNotifier {
       final NotificationManagerInboxSyncResult result = await backend.sync(
         NotificationManagerInboxSyncRequest(
           items: List<NotifyInboxItem>.of(_items),
-          changes: List<NotificationManagerInboxStateChange>.of(_pendingChanges),
+          changes: List<NotificationManagerInboxStateChange>.of(
+            _pendingChanges,
+          ),
           since: _lastSyncedAt,
         ),
       );

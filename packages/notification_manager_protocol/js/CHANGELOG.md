@@ -2,6 +2,12 @@
 
 All notable changes to `notification-manager-protocol` are documented here.
 
+## 1.0.1 — 2026-12-28
+
+### Changed
+
+- Version bump to 1.0.1 to match `notification_manager_protocol` 1.0.1.
+
 ## 1.0.0 — 2026-12-28
 
 ### Added

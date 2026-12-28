@@ -18,7 +18,9 @@ class NotificationManagerInboxStateChange {
     'deleted': deleted,
   };
 
-  factory NotificationManagerInboxStateChange.fromMap(Map<String, Object?> map) {
+  factory NotificationManagerInboxStateChange.fromMap(
+    Map<String, Object?> map,
+  ) {
     return NotificationManagerInboxStateChange(
       id: map['id'] as String? ?? '',
       read: map['read'] == true,
@@ -68,5 +70,7 @@ class NotificationManagerInboxSyncResult {
 /// client; implement this against your own API. Exceptions are caught by the
 /// inbox manager, which emits `inbox_sync_failed` and keeps local state.
 abstract class NotificationManagerInboxSync {
-  Future<NotificationManagerInboxSyncResult> sync(NotificationManagerInboxSyncRequest request);
+  Future<NotificationManagerInboxSyncResult> sync(
+    NotificationManagerInboxSyncRequest request,
+  );
 }

@@ -198,7 +198,10 @@ void main() {
         'data': data,
       });
       expect(result.isValid, isTrue);
-      expect(result.payload!.data.length, NotificationManagerPayloadLimits.maxDataEntries);
+      expect(
+        result.payload!.data.length,
+        NotificationManagerPayloadLimits.maxDataEntries,
+      );
       expect(_issueKeys(result.warnings), ['too_many_entries@data']);
     });
 
@@ -279,7 +282,9 @@ void main() {
               as Map<String, Object?>;
       expect(decoded, payload.toMap());
       // The embedded JSON must parse back to an identical payload.
-      final reparsed = NotifyPayloadParser.parse(data['notification_manager_payload']);
+      final reparsed = NotifyPayloadParser.parse(
+        data['notification_manager_payload'],
+      );
       expect(reparsed.isValid, isTrue);
       expect(reparsed.payload!.toMap(), payload.toMap());
 
@@ -361,17 +366,28 @@ void main() {
   group('events', () {
     test('every event name has a declared reliability', () {
       for (final name in NotificationManagerEventNames.all) {
-        expect(NotificationManagerEventReliability.of(name), isNotEmpty, reason: name);
+        expect(
+          NotificationManagerEventReliability.of(name),
+          isNotEmpty,
+          reason: name,
+        );
       }
       expect(
-        NotificationManagerEventReliability.of(NotificationManagerEventNames.notificationRead),
+        NotificationManagerEventReliability.of(
+          NotificationManagerEventNames.notificationRead,
+        ),
         'on_device',
       );
       expect(
-        NotificationManagerEventReliability.of(NotificationManagerEventNames.notificationClicked),
+        NotificationManagerEventReliability.of(
+          NotificationManagerEventNames.notificationClicked,
+        ),
         'os_dependent',
       );
-      expect(NotificationManagerEventReliability.of('unknown_event'), 'on_device');
+      expect(
+        NotificationManagerEventReliability.of('unknown_event'),
+        'on_device',
+      );
     });
 
     test('event envelope round-trips with UTC timestamp', () {
@@ -394,7 +410,9 @@ void main() {
     test('created events have unique ids', () {
       final ids = {
         for (var i = 0; i < 100; i++)
-          NotificationManagerEvent.create(name: NotificationManagerEventNames.notificationRead).id,
+          NotificationManagerEvent.create(
+            name: NotificationManagerEventNames.notificationRead,
+          ).id,
       };
       expect(ids.length, 100);
     });

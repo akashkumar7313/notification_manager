@@ -105,7 +105,8 @@ class NotifyLinkPolicy {
     required bool allowInsecureUrls,
     required Iterable<String> allowedLinkSchemes,
   }) {
-    if (value.isEmpty || value.length > NotificationManagerPayloadLimits.maxUrlLength) {
+    if (value.isEmpty ||
+        value.length > NotificationManagerPayloadLimits.maxUrlLength) {
       return false;
     }
     if (value.contains(RegExp(r'[\s\u0000-\u001f]'))) return false;
@@ -123,7 +124,8 @@ class NotifyLinkPolicy {
     String value, {
     required bool allowInsecureUrls,
   }) {
-    if (value.isEmpty || value.length > NotificationManagerPayloadLimits.maxUrlLength) {
+    if (value.isEmpty ||
+        value.length > NotificationManagerPayloadLimits.maxUrlLength) {
       return false;
     }
     if (value.contains(RegExp(r'[\s\u0000-\u001f]'))) return false;
@@ -140,7 +142,8 @@ class NotifyLinkPolicy {
 
   /// Whether a route name is safe to hand to a navigation adapter.
   static bool isSafeRoute(String route) {
-    if (route.isEmpty || route.length > NotificationManagerPayloadLimits.maxRouteLength) {
+    if (route.isEmpty ||
+        route.length > NotificationManagerPayloadLimits.maxRouteLength) {
       return false;
     }
     if (route.contains('//') || route.contains('..')) return false;

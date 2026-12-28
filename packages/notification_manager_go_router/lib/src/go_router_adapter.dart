@@ -17,7 +17,8 @@ import 'package:notification_manager_sdk/notification_manager_sdk.dart';
 /// none is supplied the adapter reports itself as ready immediately, which is
 /// appropriate when GoRouter is configured in `MaterialApp.router` and the
 /// navigator is available by the time the first notification arrives.
-class NotificationManagerGoRouterAdapter implements NotificationManagerNavigationAdapter {
+class NotificationManagerGoRouterAdapter
+    implements NotificationManagerNavigationAdapter {
   NotificationManagerGoRouterAdapter({
     required this._router,
     ValueListenable<bool>? readiness,

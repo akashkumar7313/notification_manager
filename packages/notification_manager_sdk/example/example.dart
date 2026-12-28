@@ -44,8 +44,7 @@ class ExamplePage extends StatelessWidget {
               'body': 'Local notifications are working',
             }).payload;
             if (payload != null) {
-              await NotificationManager.instance
-                  .showLocalNotification(payload);
+              await NotificationManager.instance.showLocalNotification(payload);
             }
           },
           child: const Text('Show local notification'),

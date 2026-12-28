@@ -1,6 +1,6 @@
 name: notification_manager_go_router
 description: GoRouter navigation adapter for Notification Manager Flutter SDK.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/akashkumar7313/notification_manager
 homepage: https://github.com/akashkumar7313/notification_manager
 issue_tracker: https://github.com/akashkumar7313/notification_manager/issues

@@ -61,7 +61,8 @@ class NotifyPayloadParser {
   /// Parses a JSON string, or a decoded map/list, into a [NotifyParseResult].
   static NotifyParseResult parse(
     Object? input, {
-    NotificationManagerProtocolOptions options = const NotificationManagerProtocolOptions(),
+    NotificationManagerProtocolOptions options =
+        const NotificationManagerProtocolOptions(),
     DateTime? now,
     bool checkExpiry = false,
   }) {
@@ -155,7 +156,8 @@ class NotifyPayloadParser {
       ctx,
       maxLength: NotificationManagerPayloadLimits.maxTypeLength,
     );
-    if (type != null && !NotificationManagerPatterns.type.hasMatch(type.value)) {
+    if (type != null &&
+        !NotificationManagerPatterns.type.hasMatch(type.value)) {
       ctx.error(
         NotificationManagerErrorCodes.invalidFormat,
         'type',
@@ -297,7 +299,9 @@ class NotifyPayloadParser {
     final badge = raw['badge'];
     if (badge != null) {
       final n = _asInt(badge);
-      if (n != null && n >= 0 && n <= NotificationManagerPayloadLimits.maxBadge) {
+      if (n != null &&
+          n >= 0 &&
+          n <= NotificationManagerPayloadLimits.maxBadge) {
         out['badge'] = n;
       } else {
         ctx.warn(
@@ -422,11 +426,19 @@ class NotifyPayloadParser {
       return null;
     }
     if (value is! String) {
-      ctx.error(NotificationManagerErrorCodes.invalidType, key, '"$key" must be a string');
+      ctx.error(
+        NotificationManagerErrorCodes.invalidType,
+        key,
+        '"$key" must be a string',
+      );
       return null;
     }
     if (value.trim().isEmpty) {
-      ctx.error(NotificationManagerErrorCodes.emptyValue, key, '"$key" must not be empty');
+      ctx.error(
+        NotificationManagerErrorCodes.emptyValue,
+        key,
+        '"$key" must not be empty',
+      );
       return null;
     }
     if (value.length > maxLength) {
@@ -805,7 +817,8 @@ class NotifyPayloadParser {
       }
       if (title is! String ||
           title.trim().isEmpty ||
-          title.length > NotificationManagerPayloadLimits.maxActionTitleLength) {
+          title.length >
+              NotificationManagerPayloadLimits.maxActionTitleLength) {
         ctx.warn(
           NotificationManagerWarningCodes.droppedInvalidField,
           path,
@@ -874,7 +887,8 @@ class NotifyPayloadParser {
     }
     final position = rawValue['position'];
     if (position != null) {
-      if (position is String && NotificationManagerInAppPosition.all.contains(position)) {
+      if (position is String &&
+          NotificationManagerInAppPosition.all.contains(position)) {
         out['position'] = position;
       } else {
         ctx.warn(
@@ -887,7 +901,9 @@ class NotifyPayloadParser {
     final duration = rawValue['duration_ms'];
     if (duration != null) {
       final n = _asInt(duration);
-      if (n != null && n >= 0 && n <= NotificationManagerPayloadLimits.maxInAppDurationMs) {
+      if (n != null &&
+          n >= 0 &&
+          n <= NotificationManagerPayloadLimits.maxInAppDurationMs) {
         out['duration_ms'] = n;
       } else {
         ctx.warn(
@@ -933,12 +949,16 @@ class _Context {
   final Set<String> _seenWarnings = {};
 
   void error(String code, String path, String message) {
-    errors.add(NotificationManagerIssue(code: code, path: path, message: message));
+    errors.add(
+      NotificationManagerIssue(code: code, path: path, message: message),
+    );
   }
 
   void warn(String code, String path, String message) {
     if (_seenWarnings.add('$code|$path')) {
-      warnings.add(NotificationManagerIssue(code: code, path: path, message: message));
+      warnings.add(
+        NotificationManagerIssue(code: code, path: path, message: message),
+      );
     }
   }
 

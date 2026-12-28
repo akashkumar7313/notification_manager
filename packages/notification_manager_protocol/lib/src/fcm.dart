@@ -25,7 +25,8 @@ class NotifyFcmCodec {
   /// fields and `data` with a `payload_derived_from_fcm` warning.
   static NotifyParseResult payloadFromFcm(
     Map<Object?, Object?> remote, {
-    NotificationManagerProtocolOptions options = const NotificationManagerProtocolOptions(),
+    NotificationManagerProtocolOptions options =
+        const NotificationManagerProtocolOptions(),
     DateTime? now,
     bool checkExpiry = false,
   }) {
@@ -77,7 +78,10 @@ class NotifyFcmCodec {
       data['image'],
     ]);
 
-    final route = firstString([data['route'], data['notification_manager_route']]);
+    final route = firstString([
+      data['route'],
+      data['notification_manager_route'],
+    ]);
     final deepLink = firstString([
       data['deep_link'],
       data['notification_manager_deep_link'],
@@ -153,7 +157,8 @@ class NotifyFcmCodec {
     final compactPayload = jsonEncode(payload.toMap());
     final image = payload.image;
     final androidNotification = <String, Object?>{
-      'channel_id': channelId ?? payload.channel ?? notificationManagerDefaultChannelId,
+      'channel_id':
+          channelId ?? payload.channel ?? notificationManagerDefaultChannelId,
       'tag': payload.tag ?? payload.id,
       'image': ?image,
       'icon': ?androidIcon,
@@ -162,7 +167,8 @@ class NotifyFcmCodec {
     final aps = <String, Object?>{
       'alert': {'title': payload.title, 'body': payload.body},
       'badge': ?payload.badge,
-      if (payload.sound != NotificationManagerSound.none) 'sound': payload.sound,
+      if (payload.sound != NotificationManagerSound.none)
+        'sound': payload.sound,
       'thread-id': ?payload.group,
       'category': ?iosCategory,
       if (image != null) 'mutable-content': 1,

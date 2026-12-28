@@ -4,7 +4,8 @@ import 'package:notification_manager_protocol/notification_manager_protocol.dart
 
 /// Called for every NotificationManager event. Exceptions thrown by callbacks are swallowed
 /// so a faulty logger can never break notification handling.
-typedef NotificationManagerEventCallback = void Function(NotificationManagerEvent event);
+typedef NotificationManagerEventCallback =
+    void Function(NotificationManagerEvent event);
 
 /// Central event bus. Events are exposed as a broadcast stream, forwarded to
 /// the optional [onEvent] callback and kept in a small in-memory ring buffer
@@ -24,7 +25,8 @@ class NotificationManagerEventBus {
   Stream<NotificationManagerEvent> get stream => _controller.stream;
 
   /// Most recent events, oldest first.
-  List<NotificationManagerEvent> get recent => List<NotificationManagerEvent>.unmodifiable(_recent);
+  List<NotificationManagerEvent> get recent =>
+      List<NotificationManagerEvent>.unmodifiable(_recent);
 
   void emit(NotificationManagerEvent event) {
     if (_disposed) return;

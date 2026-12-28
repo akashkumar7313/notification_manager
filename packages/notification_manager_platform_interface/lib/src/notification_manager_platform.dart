@@ -14,7 +14,8 @@ abstract class NotificationManagerPlatform extends PlatformInterface {
 
   static final Object _token = Object();
 
-  static NotificationManagerPlatform _instance = MethodChannelNotificationManager();
+  static NotificationManagerPlatform _instance =
+      MethodChannelNotificationManager();
 
   /// The current platform implementation. Defaults to [MethodChannelNotificationManager].
   static NotificationManagerPlatform get instance => _instance;
@@ -38,7 +39,9 @@ abstract class NotificationManagerPlatform extends PlatformInterface {
 
   /// Shows a notification now. Returns whether it was displayed or suppressed
   /// by the native dedup ledger.
-  Future<NotificationManagerShowResult> showLocalNotification(Map<String, Object?> request);
+  Future<NotificationManagerShowResult> showLocalNotification(
+    Map<String, Object?> request,
+  );
 
   /// Schedules a notification at the absolute UTC instant
   /// `request['scheduled_at_ms']`. Re-scheduling the same payload id replaces
@@ -52,11 +55,14 @@ abstract class NotificationManagerPlatform extends PlatformInterface {
   /// Returns `[{payload: Map, scheduled_at_ms: int}]`.
   Future<List<Map<String, Object?>>> getPendingLocalNotifications();
 
-  Future<void> createNotificationChannel(NotificationManagerNotificationChannel channel);
+  Future<void> createNotificationChannel(
+    NotificationManagerNotificationChannel channel,
+  );
 
   Future<void> deleteNotificationChannel(String id);
 
-  Future<List<NotificationManagerNotificationChannel>> getNotificationChannels();
+  Future<List<NotificationManagerNotificationChannel>>
+  getNotificationChannels();
 
   Future<void> setBadgeCount(int count);
 
@@ -69,7 +75,9 @@ abstract class NotificationManagerPlatform extends PlatformInterface {
   // ---- audio notification player -----------------------------------------
 
   /// `{id, url, title?, artist?, album?, artwork_url?, duration_ms?, loop?}`
-  Future<NotificationManagerAudioNativeState> audioPlay(Map<String, Object?> request);
+  Future<NotificationManagerAudioNativeState> audioPlay(
+    Map<String, Object?> request,
+  );
 
   Future<NotificationManagerAudioNativeState> audioPause();
 
