@@ -26,12 +26,12 @@
 
 | Platform | Registry | Package | Version | Description |
 | --- | --- | --- | :---: | --- |
-| Flutter | pub.dev | [`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk) | 1.0.0 | App-facing Flutter SDK |
-| Flutter | pub.dev | [`notification_manager_go_router`](https://pub.dev/packages/notification_manager_go_router) | 1.0.0 | GoRouter navigation adapter |
-| Dart | pub.dev | [`notification_manager_protocol`](https://pub.dev/packages/notification_manager_protocol) | 1.0.0 | Shared protocol, parser, FCM mapper (Dart) |
-| Flutter | pub.dev | [`notification_manager_platform_interface`](https://pub.dev/packages/notification_manager_platform_interface) | 1.0.0 | Method/event channel codec + Android/iOS engines |
-| React Native | npm | [`notification-manager-react-native`](https://www.npmjs.com/package/notification-manager-react-native) | 1.0.0 | React Native TypeScript SDK |
-| JS/TS | npm | [`notification-manager-protocol`](https://www.npmjs.com/package/notification-manager-protocol) | 1.0.0 | Shared protocol, parser, FCM mapper (TypeScript) |
+| Flutter | pub.dev | [`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk) | 1.0.1 | App-facing Flutter SDK |
+| Flutter | pub.dev | [`notification_manager_go_router`](https://pub.dev/packages/notification_manager_go_router) | 1.0.1 | GoRouter navigation adapter |
+| Dart | pub.dev | [`notification_manager_protocol`](https://pub.dev/packages/notification_manager_protocol) | 1.0.1 | Shared protocol, parser, FCM mapper (Dart) |
+| Flutter | pub.dev | [`notification_manager_platform_interface`](https://pub.dev/packages/notification_manager_platform_interface) | 1.0.1 | Method/event channel codec + Android/iOS engines |
+| React Native | npm | [`notification-manager-react-native`](https://www.npmjs.com/package/notification-manager-react-native) | 1.0.1 | React Native TypeScript SDK |
+| JS/TS | npm | [`notification-manager-protocol`](https://www.npmjs.com/package/notification-manager-protocol) | 1.0.1 | Shared protocol, parser, FCM mapper (TypeScript) |
 
 ## Features
 
