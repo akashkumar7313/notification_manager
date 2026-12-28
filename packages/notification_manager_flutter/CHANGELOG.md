@@ -4,6 +4,12 @@ All notable changes to `notification_manager_flutter` are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.3 — 2026-12-28
+
+### Fixed
+
+- Suppressed `deprecated_member_use` on `package:flutter/material.dart` imports for compatibility with Flutter 3.50+/Dart 3.14 pub.dev analysis.
+
 ## 1.0.2 — 2026-12-28
 
 ### Changed

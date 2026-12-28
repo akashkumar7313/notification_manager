@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // ignore: deprecated_member_use
 
 /// Animation styles available for the custom in-app notification host.
 enum NotificationManagerInAppAnimationType { slide, fade, scale, none }

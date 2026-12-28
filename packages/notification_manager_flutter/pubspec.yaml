@@ -1,6 +1,6 @@
 name: notification_manager_flutter
 description: Flutter SDK for Notification Manager — universal notifications (push, local, in-app, inbox, audio).
-version: 1.0.2
+version: 1.0.3
 repository: https://github.com/akashkumar7313/notification_manager
 homepage: https://github.com/akashkumar7313/notification_manager
 issue_tracker: https://github.com/akashkumar7313/notification_manager/issues
