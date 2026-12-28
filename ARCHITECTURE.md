@@ -28,9 +28,9 @@
 packages/
   notification_manager_protocol/            Shared spec: JSON Schemas, fixtures, Dart impl + TS impl (js/)
   notification_manager_platform_interface/  Federated platform interface + MethodChannel codec
-  notification_manager/                     App-facing Flutter SDK + Kotlin + Swift + NSE template
+  notification_manager_sdk/                 App-facing Flutter SDK
   notification_manager_go_router/           Optional GoRouter adapter (keeps go_router out of core)
-  notification_manager_react_native/        App-facing React Native SDK (`notification-manager`)
+  notification_manager_react_native/        App-facing React Native SDK (`notification-manager-react-native`)
 examples/
   flutter_demo/                    Working Flutter demo app
   react_native_demo/               Working React Native demo app (New Architecture)
@@ -122,7 +122,7 @@ For every source:
 
 ## 5. Protocol
 
-- Payload JSON Schema (`schema_version` `"1.0"`) in `packages/notification_manager_protocol/schema/`.
+- Payload JSON Schema (`schema_version` `"1.0"`) in `packages/notification_manager_protocol/schemas/`.
 - Normalisation rules: `data` and `navigation.params` scalar values are coerced to strings
   (FCM data is string-only); nested objects there are dropped with a warning. Unknown fields
   are preserved nowhere and produce `unknown_field` warnings (forward compatible).

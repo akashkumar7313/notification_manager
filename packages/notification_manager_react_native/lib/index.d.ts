@@ -1,4 +1,6 @@
 export * from './types';
+export { NotificationManagerEventNames } from 'notification-manager-protocol';
+export type { NotificationManagerEvent } from 'notification-manager-protocol';
 export { DEFAULT_IN_APP_THEME, resolveConfig, resolveInAppConfig, toNativeConfig, } from './config';
 export { NotificationManagerEventBus, type NotificationManagerEventListener } from './events';
 export { NotificationManagerDeduplicator } from './dedup';
@@ -17,7 +19,7 @@ import { NotificationManager } from './notificationManager';
  * Shared NotificationManager instance. Equivalent to Flutter's `NotificationManager.instance`.
  *
  * ```ts
- * import { notificationManager } from 'notification-manager';
+ * import { notificationManager } from 'notification-manager-react-native';
  * await notificationManager.configure({ appName: 'My app' });
  * ```
  */

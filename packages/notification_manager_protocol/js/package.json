@@ -3,18 +3,51 @@
   "version": "1.0.0",
   "description": "Shared Notification Manager notification payload, event and inbox protocol (v1.0). TypeScript implementation mirroring the Dart package.",
   "license": "MIT",
+  "author": "Akash Kumar Prajapati (https://www.linkedin.com/in/akash-kumar-prajapati/)",
+  "homepage": "https://github.com/akashkumar7313/notification_manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akashkumar7313/notification_manager.git",
+    "directory": "packages/notification_manager_protocol/js"
+  },
+  "bugs": {
+    "url": "https://github.com/akashkumar7313/notification_manager/issues"
+  },
+  "keywords": [
+    "notifications",
+    "push-notifications",
+    "fcm",
+    "firebase",
+    "protocol",
+    "schema",
+    "notification-manager"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "dist",
     "src",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test test/*.test.cjs"
+    "test": "npm run build && node --test test/*.test.cjs",
+    "prepack": "npm run build"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
   "devDependencies": {
     "typescript": "^6.0.3"
   }

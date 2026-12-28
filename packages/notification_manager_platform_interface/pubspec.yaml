@@ -1,8 +1,13 @@
 name: notification_manager_platform_interface
 description: Platform interface and method/event channel codec for the Notification Manager Flutter SDK. Not intended to be used directly by apps.
 version: 1.0.0
-repository: https://github.com/notification-manager/notification-manager
-homepage: https://github.com/notification-manager/notification-manager
+repository: https://github.com/akashkumar7313/notification_manager
+homepage: https://github.com/akashkumar7313/notification_manager
+issue_tracker: https://github.com/akashkumar7313/notification_manager/issues
+topics:
+  - notifications
+  - flutter-plugin
+  - platform-interface
 
 environment:
   sdk: ^3.12.0

@@ -7,9 +7,9 @@ Local notifications, notification categories/actions, scheduled delivery,
 badge management, tap/dismiss event bridging and audio notification playback
 for NotificationManager. Remote push transport is provided by Firebase Messaging.
                        DESC
-  s.homepage         = 'https://github.com/notification-manager/notification-manager'
-  s.license          = { :type => 'MIT', :file => '../../../LICENSE' }
-  s.author           = { 'Notification Manager' => 'support@notificationmanager.dev' }
+  s.homepage         = 'https://github.com/akashkumar7313/notification_manager'
+  s.license          = { :type => 'MIT', :file => 'LICENSE' }
+  s.author           = { 'Akash Kumar Prajapati' => 'https://www.linkedin.com/in/akash-kumar-prajapati/' }
   s.source           = { :path => '.' }
   s.source_files      = 'Classes/**/*.swift'
   s.resource_bundles  = { 'notification_manager_privacy' => ['Resources/PrivacyInfo.xcprivacy'] }

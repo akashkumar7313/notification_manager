@@ -1,36 +1,49 @@
 {
-  "name": "notification-manager",
+  "name": "notification-manager-react-native",
   "version": "1.0.0",
   "description": "Universal notification SDK for React Native: push mapping, local notifications, custom in-app UI, inbox, navigation, events and audio notifications.",
   "license": "MIT",
-  "author": "Notification Manager <support@notificationmanager.dev>",
-  "homepage": "https://github.com/notification-manager/notification-manager",
+  "author": "Akash Kumar Prajapati (https://www.linkedin.com/in/akash-kumar-prajapati/)",
+  "homepage": "https://github.com/akashkumar7313/notification_manager#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/notification-manager/notification-manager.git",
+    "url": "https://github.com/akashkumar7313/notification_manager.git",
     "directory": "packages/notification_manager_react_native"
   },
+  "bugs": {
+    "url": "https://github.com/akashkumar7313/notification_manager/issues"
+  },
+  "keywords": [
+    "notifications",
+    "push-notifications",
+    "react-native",
+    "firebase",
+    "fcm",
+    "in-app-notifications",
+    "notification-manager"
+  ],
   "main": "lib/index.js",
   "module": "lib/index.js",
   "react-native": "src/index.ts",
   "types": "lib/index.d.ts",
   "source": "src/index.ts",
+  "sideEffects": false,
   "files": [
     "src",
     "lib",
-    "android",
-    "ios",
-    "notification-manager.podspec",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "jest",
-    "lint": "eslint \"src/**/*.{ts,tsx}\" \"test/**/*.{ts,tsx}\""
+    "lint": "eslint \"src/**/*.{ts,tsx}\" \"test/**/*.{ts,tsx}\"",
+    "prepack": "npm run build"
   },
   "dependencies": {
-    "notification-manager-protocol": "file:../notification_manager_protocol/js"
+    "notification-manager-protocol": "^1.0.0"
   },
   "peerDependencies": {
     "react": ">=18.2.0",

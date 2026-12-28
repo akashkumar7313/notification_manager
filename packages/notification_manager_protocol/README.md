@@ -1,19 +1,75 @@
 # notification_manager_protocol
 
+<p>
+  <a href="https://pub.dev/packages/notification_manager_protocol"><img src="https://img.shields.io/pub/v/notification_manager_protocol?style=flat-square&color=8B5CF6" alt="pub.dev version" /></a>
+  <a href="https://pub.dev/packages/notification_manager_protocol/score"><img src="https://img.shields.io/pub/points/notification_manager_protocol?style=flat-square&color=22C55E" alt="pub.dev points" /></a>
+  <a href="https://www.npmjs.com/package/notification-manager-protocol"><img src="https://img.shields.io/npm/v/notification-manager-protocol?style=flat-square&color=CB3837" alt="npm version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license" /></a>
+</p>
+
+<p>
+  <img src="https://raw.githubusercontent.com/akashkumar7313/notification_manager/main/docs/assets/banner.png" alt="Notification Manager" width="100%" />
+</p>
+
 Transport-neutral **Notification Manager protocol v1.0**: notification payload schema,
-validation rules, Firebase Cloud Messaging mapping, analytics event names and
-inbox models.
+validation rules, Firebase Cloud Messaging mapping, analytics event names and inbox models.
 
-Two implementations are kept in lock-step and verified against the same
-fixtures:
+The same rules ship in Dart (for Flutter) and TypeScript (for React Native and backends),
+verified against shared JSON Schemas and fixtures.
 
-| Language | Location | Tests |
-| --- | --- | --- |
-| Dart (used by `notification_manager`) | `lib/` | `dart test` (34 tests) |
-| TypeScript (used by `notification_manager_react_native`) | `js/` | `npm test` in `js/` (37 tests) |
+| Language | Package | Source | Tests |
+| --- | --- | --- | --- |
+| Dart | [pub.dev: `notification_manager_protocol`](https://pub.dev/packages/notification_manager_protocol) | `lib/` | `dart test` (34 tests) |
+| TypeScript | [npm: `notification-manager-protocol`](https://www.npmjs.com/package/notification-manager-protocol) | `js/` | `npm test` in `js/` (37 tests) |
 
-The native Kotlin and Swift engines in the SDK packages apply the same rules;
-their JUnit / XCTest conformance suites run the `fixtures/` files.
+## Installation
+
+### Dart / Flutter
+
+```bash
+flutter pub add notification_manager_protocol
+```
+
+```dart
+import 'package:notification_manager_protocol/notification_manager_protocol.dart';
+
+final result = NotifyPayloadParser.parse({
+  'id': 'order_2481',
+  'type': NotificationManagerTypes.order,
+  'title': 'Order shipped',
+  'body': 'Your order is on the way',
+  'navigation': {'route': '/orders/2481'},
+});
+
+if (result.payload != null) {
+  print(result.payload!.toMap());
+} else {
+  print(result.errors.map((e) => e.code).toList());
+}
+```
+
+### TypeScript / JavaScript
+
+```bash
+npm install notification-manager-protocol
+```
+
+```ts
+import { parsePayload, toFcmMessage } from 'notification-manager-protocol';
+
+const result = parsePayload({
+  id: 'order_2481',
+  type: 'order',
+  title: 'Order shipped',
+  body: 'Your order is on the way',
+  navigation: { route: '/orders/2481' },
+});
+
+if (result.payload) {
+  const message = toFcmMessage(result.payload, { token: 'device-token' });
+  console.log(message);
+}
+```
 
 ## Layout
 
@@ -160,3 +216,9 @@ dart pub get && dart test
 # TypeScript
 cd js && npm install && npm test
 ```
+
+## Author & license
+
+Built by **Akash Kumar Prajapati** — [LinkedIn](https://www.linkedin.com/in/akash-kumar-prajapati/).
+
+MIT License © 2026 Akash Kumar Prajapati (Notification Manager). See [`LICENSE`](LICENSE).

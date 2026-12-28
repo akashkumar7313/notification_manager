@@ -1,0 +1,7 @@
+dependency_overrides:
+  notification_manager_sdk:
+    path: ../notification_manager_sdk
+  notification_manager_platform_interface:
+    path: ../notification_manager_platform_interface
+  notification_manager_protocol:
+    path: ../notification_manager_protocol

@@ -14,9 +14,11 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.notificationManager = exports.msToIso = exports.NotificationManager = exports.NotificationManagerTransportError = exports.FirebaseMessagingTransport = exports.FirebaseFIAMBackend = exports.NotificationManagerFIAM = exports.useNotificationManagerInApp = exports.NotificationManagerInAppHost = exports.normalizeNotificationManagerInAppStyle = exports.NotificationManagerInAppController = exports.normalizeNativeAudioState = exports.isActiveAudioStatus = exports.audioProgress = exports.NotificationManagerAudioController = exports.schemeOf = exports.isEmptyTarget = exports.parseNotificationManagerDeepLink = exports.NotificationManagerReactNavigationAdapter = exports.NotificationManagerNavigationManager = exports.createDefaultInboxStore = exports.NotificationManagerAsyncStorageInboxStore = exports.NotificationManagerKeyValueInboxStore = exports.NotificationManagerMemoryInboxStore = exports.NotificationManagerInboxManager = exports.NOTIFICATION_MANAGER_METHOD_CHANNEL = exports.InMemoryNativeBridge = exports.ReactNativeNativeBridge = exports.NotificationManagerNativeError = exports.NotificationManagerDeduplicator = exports.NotificationManagerEventBus = exports.toNativeConfig = exports.resolveInAppConfig = exports.resolveConfig = exports.DEFAULT_IN_APP_THEME = void 0;
+exports.notificationManager = exports.msToIso = exports.NotificationManager = exports.NotificationManagerTransportError = exports.FirebaseMessagingTransport = exports.FirebaseFIAMBackend = exports.NotificationManagerFIAM = exports.useNotificationManagerInApp = exports.NotificationManagerInAppHost = exports.normalizeNotificationManagerInAppStyle = exports.NotificationManagerInAppController = exports.normalizeNativeAudioState = exports.isActiveAudioStatus = exports.audioProgress = exports.NotificationManagerAudioController = exports.schemeOf = exports.isEmptyTarget = exports.parseNotificationManagerDeepLink = exports.NotificationManagerReactNavigationAdapter = exports.NotificationManagerNavigationManager = exports.createDefaultInboxStore = exports.NotificationManagerAsyncStorageInboxStore = exports.NotificationManagerKeyValueInboxStore = exports.NotificationManagerMemoryInboxStore = exports.NotificationManagerInboxManager = exports.NOTIFICATION_MANAGER_METHOD_CHANNEL = exports.InMemoryNativeBridge = exports.ReactNativeNativeBridge = exports.NotificationManagerNativeError = exports.NotificationManagerDeduplicator = exports.NotificationManagerEventBus = exports.toNativeConfig = exports.resolveInAppConfig = exports.resolveConfig = exports.DEFAULT_IN_APP_THEME = exports.NotificationManagerEventNames = void 0;
 exports.getNotificationManager = getNotificationManager;
 __exportStar(require("./types"), exports);
+var notification_manager_protocol_1 = require("notification-manager-protocol");
+Object.defineProperty(exports, "NotificationManagerEventNames", { enumerable: true, get: function () { return notification_manager_protocol_1.NotificationManagerEventNames; } });
 var config_1 = require("./config");
 Object.defineProperty(exports, "DEFAULT_IN_APP_THEME", { enumerable: true, get: function () { return config_1.DEFAULT_IN_APP_THEME; } });
 Object.defineProperty(exports, "resolveConfig", { enumerable: true, get: function () { return config_1.resolveConfig; } });
@@ -71,7 +73,7 @@ const inAppHost_2 = require("./inAppHost");
  * Shared NotificationManager instance. Equivalent to Flutter's `NotificationManager.instance`.
  *
  * ```ts
- * import { notificationManager } from 'notification-manager';
+ * import { notificationManager } from 'notification-manager-react-native';
  * await notificationManager.configure({ appName: 'My app' });
  * ```
  */

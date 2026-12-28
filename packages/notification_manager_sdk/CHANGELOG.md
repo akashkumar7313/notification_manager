@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to `notification_manager_sdk` are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
+[Semantic Versioning](https://semver.org/).
+
+## 1.0.0 — 2026-12-28
+
+### Added
+
+- Initial public release of the Flutter SDK.
+- `NotificationManager` facade with one-time `configure()`, event bus, permission and local
+  notification APIs (show, schedule, cancel, pending list, channels, badges).
+- Shared protocol parsing, validation, FCM mapping and canonical event names.
+- FCM push transport with token lifecycle, foreground messages, notification taps and
+  cold-start opens; fail-soft behaviour when Firebase is not configured.
+- Custom in-app notification UI with 8 built-in styles (`minimal`, `material`, `card`, `promo`,
+  `image`, `fullscreen`, `chat`, `order`), theme, animations, queue and custom builders.
+- Persisted inbox with read/unread state, pagination, delete/clear and optional backend sync.
+- Navigation manager with adapters, readiness queue, fallback route and safe deep-link policy.
+- Audio notification controller with HTTPS validation, playback controls and state stream.
+- Firebase In-App Messaging wrapper.
+- Companion packages: `notification_manager_protocol`,
+  `notification_manager_platform_interface`, `notification_manager_go_router`.
+- Android Kotlin engine and iOS Swift engine with Notification Service Extension template.

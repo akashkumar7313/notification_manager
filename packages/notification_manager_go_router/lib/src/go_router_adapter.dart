@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:notification_manager/notification_manager.dart';
+import 'package:notification_manager_sdk/notification_manager_sdk.dart';
 
 /// Navigation adapter that routes NotificationManager targets through [GoRouter].
 ///
