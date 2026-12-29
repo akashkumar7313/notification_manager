@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this packag
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.2 — 2026-12-29
+
+### Changed
+
+- Documentation: added the "Why this package" comparison, feature preview gallery and clickable contents links to the README; fixed the Flutter SDK link to `notification_manager_flutter`.
+
 ## 1.0.1 — 2026-12-28
 
 ### Changed

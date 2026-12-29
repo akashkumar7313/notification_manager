@@ -4,6 +4,12 @@ All notable changes to `notification_manager_flutter` are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.4 — 2026-12-29
+
+### Changed
+
+- Documentation: added the "Before vs After" comparison (187 vs 83 lines, dependencies and one-time setup), feature preview gallery images, and clickable contents links to the README.
+
 ## 1.0.3 — 2026-12-28
 
 ### Fixed

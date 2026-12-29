@@ -7,9 +7,9 @@
 </p>
 
 Federated platform interface, method/event channel codec, and bundled native engines for the
-[`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk) Flutter SDK.
+[`notification_manager_flutter`](https://pub.dev/packages/notification_manager_flutter) Flutter SDK.
 
-> **Apps should depend on `notification_manager_sdk` instead of using this package directly.**
+> **Apps should depend on `notification_manager_flutter` instead of using this package directly.**
 > It is split out so platform implementations can be swapped or tested independently.
 
 ## What's inside
@@ -21,7 +21,7 @@ Federated platform interface, method/event channel codec, and bundled native eng
   boot/alarm/delete receivers, badge store, audio controller + media service.
 - iOS Swift engine (`ios/`): notification delegate proxy, categories/actions, attachments, badge
   store, audio player, and a Notification Service Extension template
-  (`ios/Classes/NotificationManagerNotificationService.swift`).
+  (`ios/notification_manager_platform_interface/Sources/notification_manager_platform_interface/NotificationManagerNotificationService.swift`).
 
 Platform requirements: Android `minSdk 24`, iOS 15.0+.
 
@@ -30,7 +30,7 @@ Platform requirements: Android `minSdk 24`, iOS 15.0+.
 Add the app-facing SDK:
 
 ```bash
-flutter pub add notification_manager_sdk
+flutter pub add notification_manager_flutter
 ```
 
 If you are implementing a custom platform, extend `NotificationManagerPlatform` and set

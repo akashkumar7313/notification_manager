@@ -28,7 +28,7 @@
 packages/
   notification_manager_protocol/            Shared spec: JSON Schemas, fixtures, Dart impl + TS impl (js/)
   notification_manager_platform_interface/  Federated platform interface + MethodChannel codec
-  notification_manager_sdk/                 App-facing Flutter SDK
+  notification_manager_flutter/                 App-facing Flutter SDK
   notification_manager_go_router/           Optional GoRouter adapter (keeps go_router out of core)
   notification_manager_react_native/        App-facing React Native SDK (`notification-manager-react-native`)
 examples/

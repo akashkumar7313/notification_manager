@@ -1,6 +1,6 @@
 {
   "name": "notification-manager-react-native",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Universal notification SDK for React Native: push mapping, local notifications, custom in-app UI, inbox, navigation, events and audio notifications.",
   "license": "MIT",
   "author": "Akash Kumar Prajapati (https://www.linkedin.com/in/akash-kumar-prajapati/)",

@@ -19,6 +19,16 @@
 
 ---
 
+## Contents
+
+- [Features](#features)
+- [Why this package](#why-this-package)
+- [Feature gallery](#feature-gallery)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+
+---
+
 ## Features
 
 - **Shared protocol** — parses, validates and normalises notifications with the same rules as
@@ -50,6 +60,42 @@
 > modules are tracked separately in the repository roadmap. Until they are linked, calls fail
 > soft and emit `notification_delivery_error` events instead of crashing. You can inject a custom
 > `bridge` via `new NotificationManager({ bridge })`.
+
+---
+
+## Why this package
+
+| | ❌ Build it yourself | ✅ With `notification-manager-react-native` |
+| --- | --- | --- |
+| Dependencies | Firebase + AsyncStorage + navigation + notification libs, wired manually | `notification-manager-react-native` + `notification-manager-protocol` (optional integrations documented below) |
+| Payload parsing & validation | Manual per platform | Shared `notification-manager-protocol` schema with Dart/backend parity |
+| Push, local, in-app UI, inbox, navigation, audio, FIAM | Glue code across modules | One configured facade + `NotificationManagerInAppHost` |
+| In-app styles | Custom UI | 8 built-in style variants, theming, queue and custom renderers |
+
+The same before/after comparison with exact code and line counts for Flutter is in the
+[repository README](https://github.com/akashkumar7313/notification_manager#before-vs-after-same-features-74-less-code) —
+React Native mirrors the same API pipeline.
+
+<p align="center">
+  <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/comparison.png" alt="Before vs after: one package, less glue code" width="100%" />
+</p>
+
+## Feature gallery
+
+Every feature ships in the SDK with a clean API — previews below show the actual UI and capability of each module.
+
+| Feature | Preview |
+| --- | --- |
+| **[FCM Push Transport](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#push-notifications-fcm)** — Token, auto refresh, foreground messages, background & cold-start taps. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-push.png" alt="FCM Push Transport" width="100%" /> |
+| **[Local Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#parse-and-show-a-local-notification)** — Show, schedule, cancel and pending list with Android channels. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-local.png" alt="Local Notifications" width="100%" /> |
+| **[Custom In-App UI](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#custom-in-app-notifications)** — 8 built-in styles, queue, animations, theming and custom builders. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-in-app.png" alt="Custom In-App UI" width="100%" /> |
+| **[Persistent Inbox](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#inbox)** — Unread counts, paging, read/delete and optional backend sync. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-inbox.png" alt="Persistent Inbox" width="100%" /> |
+| **[Navigation & Deep Links](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#navigation)** — Navigator + GoRouter adapters, readiness queue, fallback routes and safe links. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-navigation.png" alt="Navigation & Deep Links" width="100%" /> |
+| **[Audio Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#audio-notifications)** — HTTPS streaming player, lock-screen controls and playback state events. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-audio.png" alt="Audio Notifications" width="100%" /> |
+| **[Unified Event Stream](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#events)** — 25+ canonical event names shared across Flutter, React Native, Kotlin and Swift. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-events.png" alt="Unified Event Stream" width="100%" /> |
+| **[Firebase In-App Messaging](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#configuration-reference)** — Optional FIAM bridge with availability check and impression events. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-fiam.png" alt="Firebase In-App Messaging" width="100%" /> |
+| **[Native Engines Bundled](https://pub.dev/packages/notification_manager_platform_interface)** — Android Kotlin engine + iOS Swift engine and Notification Service Extension template (~4,300 lines included). | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-native.png" alt="Native Engines Bundled" width="100%" /> |
+| **[One Shared Payload Schema](https://pub.dev/packages/notification_manager_protocol)** — Same JSON payload, validation and FCM mapping across Dart, TypeScript and your backend. | <img src="https://github.com/akashkumar7313/notification_manager/raw/main/docs/assets/feature-protocol.png" alt="One Shared Payload Schema" width="100%" /> |
 
 ---
 
@@ -281,7 +327,7 @@ Use the built-in `NotificationManagerInAppHost`, or pass `renderMessage` / `rend
 
 ## Related packages
 
-- Flutter SDK: [`notification_manager_sdk`](https://pub.dev/packages/notification_manager_sdk)
+- Flutter SDK: [`notification_manager_flutter`](https://pub.dev/packages/notification_manager_flutter)
 - Shared protocol (Dart): [`notification_manager_protocol`](https://pub.dev/packages/notification_manager_protocol)
 - Shared protocol (npm): [`notification-manager-protocol`](https://www.npmjs.com/package/notification-manager-protocol)
 - Repository & issues: [github.com/akashkumar7313/notification_manager](https://github.com/akashkumar7313/notification_manager)

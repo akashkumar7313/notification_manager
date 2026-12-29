@@ -2,6 +2,12 @@
 
 All notable changes to `notification_manager_platform_interface` are documented here.
 
+## 1.0.2 — 2026-12-29
+
+### Changed
+
+- Documentation: updated README links from the old `notification_manager_sdk` name to `notification_manager_flutter`.
+
 ## 1.0.1 — 2026-12-28
 
 ### Changed
