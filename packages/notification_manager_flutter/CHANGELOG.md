@@ -4,6 +4,12 @@ All notable changes to `notification_manager_flutter` are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.5 — 2026-12-29
+
+### Changed
+
+- Documentation: feature gallery and before/after comparison images are now pure SVG served via jsDelivr (`image/svg+xml`) so they render correctly on both pub.dev and npm.
+
 ## 1.0.4 — 2026-12-29
 
 ### Changed

@@ -102,12 +102,14 @@ flutter pub publish
 
 The banner, animated GIFs, feature cards and before/after comparison graphic live in
 `docs/assets/` and are referenced through
-`raw.githubusercontent.com/akashkumar7313/notification_manager/main/docs/assets/...`.
+`raw.githubusercontent.com/akashkumar7313/notification_manager/main/docs/assets/...`
+(SVG cards use `cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/...`
+so pub.dev and npm receive the correct `image/svg+xml` content type).
 Regenerate them with:
 
 ```bash
 python3 scripts/generate_assets.py          # banner + animated GIFs (Pillow)
-python3 scripts/generate_feature_assets.py  # feature cards + comparison (headless Chrome)
+python3 scripts/generate_feature_svg.py     # feature cards + comparison (pure SVG)
 ```
 
 Push the repository to `main` before publishing so the image URLs resolve for npm and pub.dev.

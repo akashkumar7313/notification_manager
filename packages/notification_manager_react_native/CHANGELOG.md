@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this packag
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.3 — 2026-12-29
+
+### Changed
+
+- Documentation: feature gallery and comparison images are now pure SVG served via jsDelivr so they render on npm and pub.dev.
+
 ## 1.0.2 — 2026-12-29
 
 ### Changed
