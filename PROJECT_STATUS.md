@@ -23,7 +23,7 @@ then demo apps, docs/CI, QA audit. Backend/dashboard are intentionally architect
 | Flutter custom in-app UI engine | Done (widgets) | `packages/notification_manager/lib/src/in_app/` | 7 styles + theme + controller + host |
 | Flutter local scheduling + audio | Done (Dart) | `packages/notification_manager/lib/src/audio/` + local notification methods | Native audio engine pending |
 | Flutter demo app | Done (build-verified) | `examples/flutter_demo/`: local, in-app styles, inbox, navigation, audio, badges, events | Debug APK builds; iOS simulator build passes |
-| React Native core (TS) | Pending | — | |
+| React Native core (TS) | Done (unit-tested) | `packages/notification_manager_react_native`: 97 Jest tests (6 suites), typecheck/lint/build clean | Core TS modules (src + lib), pluggable native bridge, Jest suite; depends on published `notification-manager-protocol` 1.0.1 |
 | React Native Android native module | Pending | — | |
 | React Native iOS native module | Pending | — | |
 | React Native demo app | Pending | — | |
@@ -51,9 +51,10 @@ All Flutter unit tests pass (platform interface 12, core 25, go_router 7).
 
 Pending work — pick the next focus:
 
-1. **React Native SDK** — core TS modules exist (`lib/`), but Android + iOS native
-   modules (Kotlin / Swift), the React Native demo app, and Jest test suite
-   still need building and verification.
+1. **React Native SDK** — core TS modules (src + lib), 97 Jest tests (6 suites),
+   typecheck/lint/build clean; dependency on published `notification-manager-protocol`.
+   Remaining: Android + iOS native modules (Kotlin / Swift) and the React Native
+   demo app.
 2. **Audio module native players** — iOS `NotificationManagerAudioPlayer.swift` done; verify
    Android `NotificationManagerAudioController.kt` builds and end-to-end audio works.
 3. **Documentation set** — `docs/` is empty; need guides (Android setup, iOS setup,

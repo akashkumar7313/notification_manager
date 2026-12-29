@@ -80,6 +80,8 @@ Minimum Dart/Flutter required by the dependency set: **Dart >= 3.13, Flutter >= 
 
 | Package | Latest verified | Planned use |
 |---|---|---|
+| notification-manager-protocol | 1.0.1 | Shared payload parsing (Dart/TS), used by all SDKs |
+| notification-manager-react-native | 1.0.4 | React Native SDK core (TS): config, events, inbox, navigation, push, local notifications, in-app UI, audio state |
 | react-native | 0.89.1 | peer `>=0.78`; New Architecture required by RNFirebase 27 |
 | react | 19.3.1 (template uses 19.3.0) | peer |
 | @react-native-firebase/app / messaging / in-app-messaging / analytics | 27.2.0 | FCM + FIAM (+ analytics peer required by FIAM) |
