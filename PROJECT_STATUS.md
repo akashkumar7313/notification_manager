@@ -15,13 +15,13 @@ then demo apps, docs/CI, QA audit. Backend/dashboard are intentionally architect
 | Architecture | Done (baseline) | `ARCHITECTURE.md` | |
 | Shared protocol (schema + Dart + TS + fixtures) | Done (unit-tested) | `packages/notification_manager_protocol`: Dart 34 tests, TS 37 tests, 14 payload + 4 FCM shared fixtures, 3 JSON Schemas | Native engines consume normalised payloads |
 | Flutter platform interface | Done (unit-tested) | `packages/notification_manager_platform_interface`: 12 tests pass, analyze clean | Codec + pending-event buffer verified |
-| Flutter core (config/events/inbox/navigation/push) | Done (unit-tested) | `packages/notification_manager`: 24 tests pass, analyze clean (zero issues) | Config, dedup, inbox, navigation, FIAM bridge, audio, in-app controller/host |
+| Flutter core (config/events/inbox/navigation/push) | Done (unit-tested) | `packages/notification_manager_flutter`: 24 tests pass, analyze clean (zero issues) | Config, dedup, inbox, navigation, FIAM bridge, audio, in-app controller/host |
 | Flutter go_router adapter | Done (unit-tested) | `packages/notification_manager_go_router`: 6 tests pass, analyze clean | go_router 18.x, route + deep_link + params |
 | Flutter Android native engine (Kotlin) | Done (build-verified) | `packages/notification_manager_platform_interface/android/`: NotificationManagerPlugin, channels, local show/schedule/cancel, AlarmManager scheduling, Boot/Alarm/Delete receivers, badge store, audio controller + media service | Debug APK (`flutter build apk --debug`) builds |
 | Flutter iOS native engine (Swift + NSE template) | Done (build-verified) | `packages/notification_manager_platform_interface/ios/Classes/`: NotificationManagerPlugin, delegate proxy, local/actions/categories/attachments, badge store, audio controller + player, NSE template | iOS simulator build (`flutter build ios --simulator --no-codesign`) passes |
-| Flutter FIAM integration | Done (wired) | `packages/notification_manager/lib/src/push/fiam.dart` | Wrapper compiles; campaigns need Firebase project |
-| Flutter custom in-app UI engine | Done (widgets) | `packages/notification_manager/lib/src/in_app/` | 7 styles + theme + controller + host |
-| Flutter local scheduling + audio | Done (Dart) | `packages/notification_manager/lib/src/audio/` + local notification methods | Native audio engine pending |
+| Flutter FIAM integration | Done (wired) | `packages/notification_manager_flutter/lib/src/push/fiam.dart` | Wrapper compiles; campaigns need Firebase project |
+| Flutter custom in-app UI engine | Done (widgets) | `packages/notification_manager_flutter/lib/src/in_app/` | 7 styles + theme + controller + host |
+| Flutter local scheduling + audio | Done (Dart) | `packages/notification_manager_flutter/lib/src/audio/` + local notification methods | Native audio engine pending |
 | Flutter demo app | Done (build-verified) | `examples/flutter_demo/`: local, in-app styles, inbox, navigation, audio, badges, events | Debug APK builds; iOS simulator build passes |
 | React Native core (TS) | Done (unit-tested) | `packages/notification_manager_react_native`: 97 Jest tests (6 suites), typecheck/lint/build clean | Core TS modules (src + lib), pluggable native bridge, Jest suite; depends on published `notification-manager-protocol` 1.0.1 |
 | React Native Android native module | Pending | — | |

@@ -16,7 +16,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  notification_manager_flutter: ^1.0.0
+  notification_manager_flutter: ^1.0.2
   go_router: ^18.2.1
 
 dev_dependencies:

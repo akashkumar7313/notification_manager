@@ -34,7 +34,7 @@ before moving on; **backend and dashboard are architecture-only in this phase**.
 
 Packages:
 - `notification_manager_platform_interface` – federated platform interface + method/event channel codec.
-- `notification_manager` – facade, config, events, push engine, inbox, navigation, local notifications.
+- `notification_manager_flutter` – facade, config, events, push engine, inbox, navigation, local notifications.
 - `notification_manager_go_router` – optional GoRouter adapter.
 
 Steps:
