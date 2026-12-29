@@ -507,7 +507,7 @@ FEATURES = [
 ]
 
 
-def comparison_svg(flutter_version: str) -> str:
+def comparison_svg(flutter_version: str, rn_version: str) -> str:
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Same features, 74 percent less integration code">',
         "<defs>",
@@ -520,7 +520,7 @@ def comparison_svg(flutter_version: str) -> str:
         rect(0, 0, 1000, 460, fill="url(#red)"),
         rect(0, 0, 1000, 460, fill="url(#green)"),
         text(34, 54, "Same features. 74% less integration code.", size=27, weight=800, fill=TEXT, spacing=-0.5),
-        text(34, 78, "Flutter · FCM push + local notification + tap navigation + inbox (same sample app)", size=11.5, fill=MUTED),
+        text(34, 78, "FCM push + local notification + tap navigation + inbox — same sample app, Flutter & React Native", size=11.5, fill=MUTED),
         rect(832, 30, 134, 28, 14, fill="#8b5cf6", fill_opacity=0.16, stroke="#8b5cf6", sw=1, stroke_opacity=0.45),
         text(899, 48, "BEFORE vs AFTER", size=10, weight=800, fill="#c4b5fd", anchor="middle", spacing=1.2),
 
@@ -548,14 +548,14 @@ def comparison_svg(flutter_version: str) -> str:
     # RIGHT column
     parts += [
         rect(528, 98, 438, 304, 18, fill="#10342c", fill_opacity=0.92, stroke="#34d399", sw=1.1, stroke_opacity=0.65),
-        text(546, 132, f"WITH notification_manager_flutter", size=13, weight=800, fill="#34d399"),
+        text(546, 132, "WITH notification_manager", size=13, weight=800, fill="#34d399"),
         text(546, 180, "83", size=36, weight=800, fill="#34d399", spacing=-1),
         text(602, 178, "lines of app code", size=11, fill=MUTED),
         rect(546, 198, 402, 78, 11, fill="#060a1c", stroke="#5064aa", sw=1, fill_opacity=0.65),
         text(558, 218, "dependencies:", size=9.5, weight=600, fill="#7d8ec4", family=MONO),
-        text(558, 234, f"notification_manager_flutter: ^{flutter_version}", size=9.5, weight=600, fill="#cfe0ff", family=MONO),
-        text(558, 250, "(everything else comes transitively)", size=9.5, weight=600, fill="#8fa1d6", family=MONO),
-        text(558, 266, "protocol + platform interface + engines", size=9.5, weight=600, fill="#8fa1d6", family=MONO),
+        text(558, 234, "notification_manager_flutter: ^" + flutter_version, size=9.5, weight=600, fill="#cfe0ff", family=MONO),
+        text(558, 250, "notification-manager-react-native: ^" + rn_version, size=9.5, weight=600, fill="#cfe0ff", family=MONO),
+        text(558, 266, "(protocol + platform interface + engines transitively)", size=9.0, weight=600, fill="#8fa1d6", family=MONO),
     ]
     right_items = [
         "configure() + InAppHost + navigation adapter",
@@ -583,7 +583,7 @@ def main() -> None:
         path = ASSETS / f"{name}.svg"
         path.write_text(svg, encoding="utf-8")
         print(f"  {path.relative_to(ROOT)}  ({path.stat().st_size / 1024:.1f} KB)")
-    comp = comparison_svg("1.0.5")
+    comp = comparison_svg("1.0.6", "1.0.4")
     path = ASSETS / "comparison.svg"
     path.write_text(comp, encoding="utf-8")
     print(f"  {path.relative_to(ROOT)}  ({path.stat().st_size / 1024:.1f} KB)")

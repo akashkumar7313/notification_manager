@@ -4,6 +4,12 @@ All notable changes to `notification_manager_flutter` are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.6 — 2026-12-29
+
+### Changed
+
+- Documentation: comparison graphic now uses the shared `notification_manager` naming (Flutter + React Native); README SVG links and gallery markup refreshed so images render reliably on both pub.dev and npm.
+
 ## 1.0.5 — 2026-12-29
 
 ### Changed

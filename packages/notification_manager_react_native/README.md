@@ -72,12 +72,13 @@
 | Push, local, in-app UI, inbox, navigation, audio, FIAM | Glue code across modules | One configured facade + `NotificationManagerInAppHost` |
 | In-app styles | Custom UI | 8 built-in style variants, theming, queue and custom renderers |
 
-The same before/after comparison with exact code and line counts for Flutter is in the
-[repository README](https://github.com/akashkumar7313/notification_manager#before-vs-after-same-features-74-less-code) —
-React Native mirrors the same API pipeline.
+The before/after comparison below uses the same sample app for both platforms — one
+`notification_manager` package (`notification_manager_flutter` on pub.dev,
+`notification-manager-react-native` on npm). Full exact code and line counts (187 vs 83 lines)
+are in the [repository README](https://github.com/akashkumar7313/notification_manager#before-vs-after-same-features-74-less-code).
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/comparison.svg" alt="Before vs after: one package, less glue code" width="100%" />
+  <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/comparison.svg?v=2" alt="Before vs after: one package, less glue code" width="100%" />
 </p>
 
 ## Feature gallery
@@ -86,16 +87,16 @@ Every feature ships in the SDK with a clean API — previews below show the actu
 
 | Feature | Preview |
 | --- | --- |
-| **[FCM Push Transport](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#push-notifications-fcm)** — Token, auto refresh, foreground messages, background & cold-start taps. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-push.svg" alt="FCM Push Transport" width="100%" /> |
-| **[Local Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#parse-and-show-a-local-notification)** — Show, schedule, cancel and pending list with Android channels. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-local.svg" alt="Local Notifications" width="100%" /> |
-| **[Custom In-App UI](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#custom-in-app-notifications)** — 8 built-in styles, queue, animations, theming and custom builders. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-in-app.svg" alt="Custom In-App UI" width="100%" /> |
-| **[Persistent Inbox](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#inbox)** — Unread counts, paging, read/delete and optional backend sync. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-inbox.svg" alt="Persistent Inbox" width="100%" /> |
-| **[Navigation & Deep Links](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#navigation)** — Navigator + GoRouter adapters, readiness queue, fallback routes and safe links. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-navigation.svg" alt="Navigation & Deep Links" width="100%" /> |
-| **[Audio Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#audio-notifications)** — HTTPS streaming player, lock-screen controls and playback state events. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-audio.svg" alt="Audio Notifications" width="100%" /> |
-| **[Unified Event Stream](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#events)** — 25+ canonical event names shared across Flutter, React Native, Kotlin and Swift. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-events.svg" alt="Unified Event Stream" width="100%" /> |
-| **[Firebase In-App Messaging](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#configuration-reference)** — Optional FIAM bridge with availability check and impression events. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-fiam.svg" alt="Firebase In-App Messaging" width="100%" /> |
-| **[Native Engines Bundled](https://pub.dev/packages/notification_manager_platform_interface)** — Android Kotlin engine + iOS Swift engine and Notification Service Extension template (~4,300 lines included). | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-native.svg" alt="Native Engines Bundled" width="100%" /> |
-| **[One Shared Payload Schema](https://pub.dev/packages/notification_manager_protocol)** — Same JSON payload, validation and FCM mapping across Dart, TypeScript and your backend. | <img src="https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-protocol.svg" alt="One Shared Payload Schema" width="100%" /> |
+| **[FCM Push Transport](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#push-notifications-fcm)** — Token, auto refresh, foreground messages, background & cold-start taps. | ![FCM Push Transport](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-push.svg?v=2) |
+| **[Local Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#parse-and-show-a-local-notification)** — Show, schedule, cancel and pending list with Android channels. | ![Local Notifications](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-local.svg?v=2) |
+| **[Custom In-App UI](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#custom-in-app-notifications)** — 8 built-in styles, queue, animations, theming and custom builders. | ![Custom In-App UI](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-in-app.svg?v=2) |
+| **[Persistent Inbox](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#inbox)** — Unread counts, paging, read/delete and optional backend sync. | ![Persistent Inbox](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-inbox.svg?v=2) |
+| **[Navigation & Deep Links](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#navigation)** — Navigator + GoRouter adapters, readiness queue, fallback routes and safe links. | ![Navigation & Deep Links](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-navigation.svg?v=2) |
+| **[Audio Notifications](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#audio-notifications)** — HTTPS streaming player, lock-screen controls and playback state events. | ![Audio Notifications](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-audio.svg?v=2) |
+| **[Unified Event Stream](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#events)** — 25+ canonical event names shared across Flutter, React Native, Kotlin and Swift. | ![Unified Event Stream](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-events.svg?v=2) |
+| **[Firebase In-App Messaging](https://github.com/akashkumar7313/notification_manager/blob/main/packages/notification_manager_flutter/README.md#configuration-reference)** — Optional FIAM bridge with availability check and impression events. | ![Firebase In-App Messaging](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-fiam.svg?v=2) |
+| **[Native Engines Bundled](https://pub.dev/packages/notification_manager_platform_interface)** — Android Kotlin engine + iOS Swift engine and Notification Service Extension template (~4,300 lines included). | ![Native Engines Bundled](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-native.svg?v=2) |
+| **[One Shared Payload Schema](https://pub.dev/packages/notification_manager_protocol)** — Same JSON payload, validation and FCM mapping across Dart, TypeScript and your backend. | ![One Shared Payload Schema](https://cdn.jsdelivr.net/gh/akashkumar7313/notification_manager@main/docs/assets/feature-protocol.svg?v=2) |
 
 ---
 

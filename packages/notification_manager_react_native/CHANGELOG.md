@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this packag
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.4 — 2026-12-29
+
+### Changed
+
+- Documentation: comparison graphic now uses the generic `notification_manager` naming (Flutter + React Native) instead of `notification_manager_flutter`; feature gallery uses Markdown images with cache-busted SVG URLs so all previews render on npm and pub.dev.
+
 ## 1.0.3 — 2026-12-29
 
 ### Changed
