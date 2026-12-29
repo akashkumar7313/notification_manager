@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Same features, 74 percent less integration code">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-label="Same features, 74 percent less integration code">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset="0.6" stop-color="#101837"/><stop offset="1" stop-color="#131b40"/></linearGradient>
 <radialGradient id="red" cx="0.12" cy="0.08" r="0.55"><stop offset="0" stop-color="#fb7185" stop-opacity="0.22"/><stop offset="0.64" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
 <radialGradient id="green" cx="0.88" cy="0.92" r="0.58"><stop offset="0" stop-color="#34d399" stop-opacity="0.24"/><stop offset="0.64" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<rect x="0" y="0" width="1000" height="460" rx="0" fill="url(#bg)"/>
-<rect x="0" y="0" width="1000" height="460" rx="0" fill="url(#red)"/>
-<rect x="0" y="0" width="1000" height="460" rx="0" fill="url(#green)"/>
-<text x="34" y="54" font-size="27" font-weight="800" fill="#f4f7ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-0.5">Same features. 74% less integration code.</text>
-<text x="34" y="78" font-size="11.5" font-weight="400" fill="#9daad6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">FCM push + local notification + tap navigation + inbox — same sample app, Flutter &amp; React Native</text>
-<rect x="832" y="30" width="134" height="28" rx="14" fill="#8b5cf6" stroke="#8b5cf6" stroke-width="1" fill-opacity="0.16" stroke-opacity="0.45"/>
-<text x="899" y="48" font-size="10" font-weight="800" fill="#c4b5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="1.2">BEFORE vs AFTER</text>
-<rect x="34" y="98" width="438" height="304" rx="18" fill="#301622" stroke="#fb7185" stroke-width="1.1" fill-opacity="0.92" stroke-opacity="0.55"/>
-<text x="52" y="132" font-size="13" font-weight="800" fill="#fb7185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">WITHOUT PACKAGE</text>
-<text x="52" y="180" font-size="36" font-weight="800" fill="#fb7185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-1">187</text>
-<text x="122" y="178" font-size="11" font-weight="400" fill="#9daad6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">lines of app code</text>
-<rect x="52" y="198" width="402" height="78" rx="11" fill="#060a1c" stroke="#5064aa" stroke-width="1" fill-opacity="0.65"/>
-<text x="64" y="218" font-size="9.5" font-weight="600" fill="#7d8ec4" font-family="Menlo, Consolas, 'Courier New', monospace">dependencies:</text>
-<text x="64" y="234" font-size="9.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">firebase_core + firebase_messaging</text>
-<text x="64" y="248" font-size="9.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">flutter_local_notifications</text>
-<text x="64" y="262" font-size="9.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">shared_preferences</text>
-<text x="52" y="300" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual FCM init, token, refresh, taps</text>
-<text x="52" y="319" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual local notification channel + payload</text>
-<text x="52" y="338" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual inbox JSON + SharedPreferences glue</text>
-<text x="52" y="357" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Basic MaterialBanner only (no 8 styles)</text>
-<rect x="528" y="98" width="438" height="304" rx="18" fill="#10342c" stroke="#34d399" stroke-width="1.1" fill-opacity="0.92" stroke-opacity="0.65"/>
-<text x="546" y="132" font-size="13" font-weight="800" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">WITH notification_manager</text>
-<text x="546" y="180" font-size="36" font-weight="800" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-1">83</text>
-<text x="602" y="178" font-size="11" font-weight="400" fill="#9daad6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">lines of app code</text>
-<rect x="546" y="198" width="402" height="78" rx="11" fill="#060a1c" stroke="#5064aa" stroke-width="1" fill-opacity="0.65"/>
-<text x="558" y="218" font-size="9.5" font-weight="600" fill="#7d8ec4" font-family="Menlo, Consolas, 'Courier New', monospace">dependencies:</text>
-<text x="558" y="234" font-size="9.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">notification_manager_flutter: ^1.0.6</text>
-<text x="558" y="250" font-size="9.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">notification-manager-react-native: ^1.0.4</text>
-<text x="558" y="266" font-size="9.0" font-weight="600" fill="#8fa1d6" font-family="Menlo, Consolas, 'Courier New', monospace">(protocol + platform interface + engines transitively)</text>
-<text x="546" y="300" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• configure() + InAppHost + navigation adapter</text>
-<text x="546" y="319" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Typed payload parser + local show/schedule</text>
-<text x="546" y="338" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Persistent inbox, sync and unread counts</text>
-<text x="546" y="357" font-size="10" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• 8 in-app styles, audio, events, native engines</text>
-<text x="500" y="262" font-size="28" font-weight="700" fill="#8ea0d8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">→</text>
-<rect x="34" y="414" width="932" height="34" rx="13" fill="#111937" stroke="#485ca0" stroke-width="1" fill-opacity="0.85"/>
-<text x="50" y="436" font-size="10.5" font-weight="800" fill="#f4f7ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Integration logic only: 146 lines → 38 lines (74% less)</text>
-<text x="950" y="436" font-size="9.5" font-weight="600" fill="#b9c4ea" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="end">Extra features already inside: ~4,300 native lines + scheduling, audio, deep links, badges</text>
+<rect x="0.00" y="0.00" width="1000.00" height="560.00" rx="0.00" fill="url(#bg)"/>
+<rect x="0.00" y="0.00" width="1000.00" height="560.00" rx="0.00" fill="url(#red)"/>
+<rect x="0.00" y="0.00" width="1000.00" height="560.00" rx="0.00" fill="url(#green)"/>
+<text x="34.00" y="50.00" font-size="36" font-weight="800" fill="#f4f7ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-0.8">Same features. 74% less integration code.</text>
+<text x="34.00" y="80.00" font-size="18.5" font-weight="500" fill="#9daad6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">FCM push + local notification + tap navigation + inbox — same sample app, Flutter &amp; React Native</text>
+<rect x="804.00" y="24.00" width="162.00" height="34.00" rx="17.00" fill="#8b5cf6" stroke="#8b5cf6" stroke-width="1" fill-opacity="0.16" stroke-opacity="0.45"/>
+<text x="885.00" y="47.00" font-size="14" font-weight="800" fill="#c4b5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="1.0">BEFORE vs AFTER</text>
+<rect x="34.00" y="104.00" width="448.00" height="368.00" rx="20.00" fill="#301622" stroke="#fb7185" stroke-width="1.2" fill-opacity="0.94" stroke-opacity="0.55"/>
+<text x="52.00" y="144.00" font-size="24" font-weight="800" fill="#fb7185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">WITHOUT PACKAGE</text>
+<text x="52.00" y="210.00" font-size="70" font-weight="800" fill="#fb7185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-2">187</text>
+<text x="176.00" y="202.00" font-size="20" font-weight="500" fill="#c3cdec" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">lines of app code</text>
+<rect x="52.00" y="228.00" width="412.00" height="104.00" rx="13.00" fill="#060a1c" stroke="#5064aa" stroke-width="1" fill-opacity="0.68"/>
+<text x="66.00" y="252.00" font-size="15" font-weight="600" fill="#8d9ecf" font-family="Menlo, Consolas, 'Courier New', monospace">dependencies:</text>
+<text x="66.00" y="277.00" font-size="15.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">firebase_core + firebase_messaging</text>
+<text x="66.00" y="300.00" font-size="15.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">flutter_local_notifications</text>
+<text x="66.00" y="323.00" font-size="15.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">shared_preferences</text>
+<text x="52.00" y="364.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual FCM init, token, refresh, taps</text>
+<text x="52.00" y="393.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual local notification channel + payload</text>
+<text x="52.00" y="422.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Manual inbox JSON + SharedPreferences glue</text>
+<text x="52.00" y="451.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Basic MaterialBanner only (no 8 styles)</text>
+<rect x="518.00" y="104.00" width="448.00" height="368.00" rx="20.00" fill="#10342c" stroke="#34d399" stroke-width="1.2" fill-opacity="0.94" stroke-opacity="0.65"/>
+<text x="536.00" y="144.00" font-size="24" font-weight="800" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">WITH notification_manager</text>
+<text x="536.00" y="210.00" font-size="70" font-weight="800" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" letter-spacing="-2">83</text>
+<text x="640.00" y="202.00" font-size="20" font-weight="500" fill="#c3cdec" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">lines of app code</text>
+<rect x="536.00" y="228.00" width="412.00" height="104.00" rx="13.00" fill="#060a1c" stroke="#5064aa" stroke-width="1" fill-opacity="0.68"/>
+<text x="550.00" y="250.00" font-size="14.5" font-weight="600" fill="#8d9ecf" font-family="Menlo, Consolas, 'Courier New', monospace">dependencies:</text>
+<text x="550.00" y="274.00" font-size="14.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">notification_manager_flutter: ^1.0.6</text>
+<text x="550.00" y="297.00" font-size="14.5" font-weight="600" fill="#cfe0ff" font-family="Menlo, Consolas, 'Courier New', monospace">notification-manager-react-native: ^1.0.4</text>
+<text x="550.00" y="321.00" font-size="12.6" font-weight="600" fill="#8fa1d6" font-family="Menlo, Consolas, 'Courier New', monospace">(protocol + platform interface + engines transitively)</text>
+<text x="536.00" y="364.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• configure() + InAppHost + navigation adapter</text>
+<text x="536.00" y="393.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Typed payload parser + local show/schedule</text>
+<text x="536.00" y="422.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• Persistent inbox, sync and unread counts</text>
+<text x="536.00" y="451.00" font-size="18.5" font-weight="400" fill="#dbe3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">• 8 in-app styles, audio, events, native engines</text>
+<circle cx="500.00" cy="286.00" r="21.00" fill="#131c3d" stroke="#8ea0d8" stroke-width="1.2" stroke-opacity="0.6"/>
+<text x="500.00" y="294.00" font-size="24" font-weight="700" fill="#c5d1ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">→</text>
+<rect x="34.00" y="486.00" width="932.00" height="58.00" rx="15.00" fill="#111937" stroke="#485ca0" stroke-width="1" fill-opacity="0.88"/>
+<text x="52.00" y="511.00" font-size="17.5" font-weight="800" fill="#f4f7ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Integration logic only: 146 lines → 38 lines (74% less)</text>
+<text x="948.00" y="532.00" font-size="14.2" font-weight="600" fill="#b9c4ea" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="end">Extra features already inside: ~4,300 native lines + scheduling, audio, deep links, badges</text>
 </svg>
